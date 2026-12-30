@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HIRYU SOUTEN | 飛龍蒼天</title>
+<meta name="description" content="飛龍蒼天（HIRYU SOUTEN）公式ポータル。Community × Competition × Platform — 69名・274試合・6大会の競技記録アーカイブ。" />
+<meta property="og:title" content="HIRYU SOUTEN | 飛龍蒼天" />
+<meta property="og:description" content="69名・274試合・6大会の競技記録アーカイブ。" />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0A0A0A;
+    --panel: #121212;
+    --panel2: #181818;
+    --border: #262626;
+    --border-hi: #3F3F46;
+    --text: #F5F5F5;
+    --muted: #9CA3AF;
+    --red: #E11D2E;
+    --gold: #D4AF37;
+    --silver: #B4B8BF;
+    --bronze: #B87333;
+    --win: #4ADE80;
+    --loss: #F87171;
+    --draw: #FACC15;
+    --blue: #60A5FA;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .cond { font-family: 'Barlow Condensed', 'Noto Sans JP', sans-serif; letter-spacing: 0.04em; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 60;
+    background: #0A0A0A;
+    border-bottom: 2px solid var(--red);
+  }
+  .hdr-in {
+    max-width: 1180px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    background: transparent; border: 0; color: var(--text); cursor: pointer; text-align: left;
+  }
+  .brand-mark {
+    width: 30px; height: 30px; background: var(--red); color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px; flex-shrink: 0;
+  }
+  .brand-title {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 800;
+    line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+  }
+  .brand-sub { font-size: 9px; color: var(--muted); letter-spacing: 0.14em; margin-top: 2px; white-space: nowrap; }
+
+  nav.desktop { display: flex; gap: 3px; flex-wrap: nowrap; }
+  nav.desktop button {
+    background: transparent; color: var(--muted); border: 1px solid transparent;
+    padding: 7px 11px; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; white-space: nowrap;
+  }
+  nav.desktop button:hover { color: var(--text); border-color: var(--border); }
+  nav.desktop button.active { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+
+  .menu-btn {
+    display: none; background: transparent; color: #FFFFFF; border: 1px solid #444;
+    padding: 6px 13px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+  }
+
+  /* Mobile Drawer */
+  .drawer { display: none; position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.85); justify-content: flex-end; }
+  .drawer.open { display: flex; }
+  .drawer-in {
+    width: 248px; max-width: 82vw; height: 100%; background: #0F0F0F;
+    border-left: 2px solid var(--red); padding: 16px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .drawer-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 4px;
+  }
+  .drawer-in button.nav-item {
+    background: transparent; color: #FFFFFF; border: 1px solid var(--border);
+    padding: 11px 14px; text-align: left; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+  }
+  .drawer-in button.nav-item.active { background: var(--red); border-color: var(--red); }
+
+  /* Main */
+  main { max-width: 1180px; margin: 0 auto; padding: 18px 16px 68px; }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px; margin: 24px 0 10px;
+  }
+  .sec-head.first { margin-top: 4px; }
+  .sec-title {
+    font-family: 'Barlow Condensed', 'Noto Sans JP', sans-serif;
+    font-size: clamp(19px, 4.4vw, 24px); font-weight: 800; letter-spacing: 0.04em;
+    text-transform: uppercase; line-height: 1.15; display: flex; align-items: center; gap: 7px;
+  }
+  .sec-title::before { content: '/'; color: var(--red); font-weight: 800; flex-shrink: 0; }
+  .sec-link {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF;
+    background: transparent; border: 0; border-bottom: 1px solid var(--red);
+    padding: 0 0 2px; cursor: pointer; white-space: nowrap;
+  }
+  .sec-link:hover { color: var(--red); }
+
+  /* Mission Hero */
+  .hero {
+    background: linear-gradient(135deg, #161616 0%, #0A0A0A 72%, rgba(225,29,46,0.16) 100%);
+    border: 1px solid var(--border); border-left: 3px solid var(--red);
+    padding: 20px 18px; margin-bottom: 16px;
+  }
+  .hero-kicker {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.16em; color: var(--red); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .hero-title {
+    font-family: 'Barlow Condensed', 'Noto Sans JP', sans-serif;
+    font-size: clamp(24px, 5vw, 36px); font-weight: 800; line-height: 1.12;
+  }
+  .hero-desc { font-size: 13px; color: #D4D4D8; margin-top: 8px; max-width: 720px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+  .btn-primary {
+    background: var(--red); color: #FFFFFF; border: 1px solid var(--red);
+    padding: 8px 16px; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+  }
+  .btn-primary:hover { background: #BE1222; }
+  .btn-ghost {
+    background: transparent; color: #FFFFFF; border: 1px solid var(--border-hi);
+    padding: 8px 14px; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+  }
+  .btn-ghost:hover { border-color: var(--red); }
+
+  /* Grids & Framed Cards */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); padding: 14px 15px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .card.accent-top { border-top: 3px solid var(--red); }
+  .card.accent-left { border-left: 3px solid var(--red); }
+  .card.muted-top { border-top: 3px solid var(--border-hi); }
+  .card-tag {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.12em; color: var(--red); text-transform: uppercase;
+  }
+  .card-tag.muted { color: var(--muted); }
+  .card-title { font-family: 'Barlow Condensed', 'Noto Sans JP', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.15; }
+  .card-text { font-size: 12.5px; color: #D4D4D8; line-height: 1.55; }
+
+  .formula-box {
+    background: #0A0A0A; border: 1px solid var(--border); border-left: 3px solid var(--gold);
+    padding: 8px 12px; font-family: monospace; font-size: 13px; color: var(--gold); margin: 4px 0;
+  }
+
+  /* KPI Strip */
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); padding: 12px 14px; }
+  .kpi .lbl {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700;
+    color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .kpi .val { font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 800; line-height: 1.05; margin-top: 2px; }
+  .kpi .val.red { color: var(--red); }
+  .kpi .val.gold { color: var(--gold); }
+  .kpi .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* Podiums (ALWAYS 3 columns even on mobile) */
+  .podium-wrap {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px; align-items: end; margin: 10px 0 18px;
+  }
+  .pod {
+    background: var(--panel); border: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    text-align: center; padding: 14px 6px 12px; cursor: pointer;
+  }
+  .pod:hover { border-color: var(--red); background: var(--panel2); }
+  .pod.r1 { border-top: 4px solid var(--gold); min-height: 186px; background: linear-gradient(180deg, rgba(212,175,55,0.18) 0%, #121212 68%); }
+  .pod.r2 { border-top: 4px solid var(--silver); min-height: 154px; background: linear-gradient(180deg, rgba(180,184,191,0.14) 0%, #121212 68%); }
+  .pod.r3 { border-top: 4px solid var(--bronze); min-height: 136px; background: linear-gradient(180deg, rgba(184,115,51,0.16) 0%, #121212 68%); }
+  .pod-badge {
+    display: inline-block; margin: 4px auto 6px; padding: 2px 10px;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 17px; line-height: 1.1; color: #0A0A0A;
+  }
+  .r1 .pod-badge { background: var(--gold); }
+  .r2 .pod-badge { background: var(--silver); }
+  .r3 .pod-badge { background: var(--bronze); }
+  .pod-name { font-weight: 700; font-size: clamp(12px, 3vw, 14px); word-break: break-word; }
+  .pod-val { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(21px, 5vw, 27px); font-weight: 800; color: #FFFFFF; line-height: 1; margin-top: 2px; }
+  .pod-meta { font-size: 10.5px; color: var(--muted); margin-top: 5px; line-height: 1.3; }
+
+  /* Controls & Chips */
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+  .controls input, .controls select {
+    background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 10px; font-size: 13px; outline: none; max-width: 100%;
+  }
+  .controls input:focus, .controls select:focus { border-color: var(--red); }
+  .chip-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+  .chip {
+    background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+    padding: 6px 11px; font-family: 'Barlow Condensed', sans-serif; font-size: 12px;
+    font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+  }
+  .chip:hover { color: var(--text); border-color: #444; }
+  .chip.active { background: var(--red); color: #FFFFFF; border-color: var(--red); }
+  .view-toggle { margin-left: auto; display: flex; gap: 4px; }
+
+  /* Tables & Mobile Cards */
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); background: var(--panel); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th {
+    text-align: left; padding: 8px 9px; background: var(--panel2); color: var(--muted);
+    font-family: 'Barlow Condensed', 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 1px solid var(--border);
+    white-space: nowrap; user-select: none;
+  }
+  th.sortable { cursor: pointer; }
+  th.sortable:hover { color: var(--text); }
+  th.sorted { color: var(--red); }
+  td { padding: 8px 9px; border-bottom: 1px solid #1E1E1E; white-space: nowrap; }
+  tbody tr:hover td { background: #1A1A1A; }
+  tr.clickable { cursor: pointer; }
+  .right { text-align: right; }
+
+  .m-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+  .m-card {
+    background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--red);
+    padding: 10px 12px; font-size: 12px;
+  }
+  .m-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .m-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; color: var(--muted); font-size: 11px; }
+  .m-card-grid b { display: block; color: #FFFFFF; font-family: 'Barlow Condensed', sans-serif; font-size: 16px; line-height: 1.1; }
+
+  /* Badges */
+  .badge {
+    display: inline-block; padding: 2px 6px; font-size: 10px; font-weight: 700;
+    font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.05em;
+    border: 1px solid var(--border); color: var(--muted); text-transform: uppercase;
+  }
+  .badge.COMPLETE { color: var(--gold); border-color: var(--gold); }
+  .badge.SLUGGER { color: var(--red); border-color: var(--red); }
+  .badge.WALL { color: var(--blue); border-color: var(--blue); }
+  .badge.GRINDER { color: #9CA3AF; border-color: var(--border-hi); }
+  .badge.W { color: var(--win); border-color: var(--win); }
+  .badge.L { color: var(--loss); border-color: var(--loss); }
+  .badge.D { color: var(--draw); border-color: var(--draw); }
+  .badge.hr-hit { color: #FFFFFF; background: var(--red); border-color: var(--red); }
+  .badge.tier-S { color: #0A0A0A; background: var(--gold); border-color: var(--gold); }
+  .badge.tier-A { color: #FFFFFF; background: var(--red); border-color: var(--red); }
+  .badge.tier-B { color: var(--silver); border-color: var(--silver); }
+  .badge.tier-C { color: var(--muted); border-color: var(--border-hi); }
+
+  .bar-bg { width: 72px; height: 6px; background: #262626; display: inline-block; vertical-align: middle; }
+  .bar-fill { height: 100%; background: var(--red); display: block; }
+  .bar-fill.gold { background: var(--gold); }
+  .note { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+
+  /* Player Grid & Dossier */
+  .player-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 7px; margin-bottom: 14px; }
+  .p-card {
+    background: var(--panel); border: 1px solid var(--border); padding: 9px 10px;
+    cursor: pointer; text-align: left; color: var(--text);
+  }
+  .p-card:hover, .p-card.selected { border-color: var(--red); background: #1A1213; }
+  .p-card .pc-name { font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .p-card .pc-meta { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+
+  .dossier { background: var(--panel); border: 1px solid var(--red); padding: 16px; margin-top: 10px; }
+  .d-stats { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 12px 0 16px; }
+  .d-stat { background: #0A0A0A; border: 1px solid var(--border); padding: 7px 6px; text-align: center; }
+  .d-stat .k { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .d-stat .v { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.15; }
+
+  .toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    background: var(--red); color: #FFFFFF; padding: 9px 18px; font-size: 12.5px; font-weight: 700;
+    z-index: 120; display: none; border: 1px solid #FFFFFF;
+  }
+  .toast.show { display: block; }
+
+  footer {
+    border-top: 1px solid var(--border); margin-top: 40px; padding: 18px 16px;
+    text-align: center; font-size: 11px; color: var(--muted);
+  }
+
+  @media (max-width: 860px) {
+    nav.desktop { display: none; }
+    .menu-btn { display: inline-block; }
+    .strip { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .d-stats { grid-template-columns: repeat(4, 1fr); }
+    .podium-wrap { gap: 5px; }
+    .pod.r1 { min-height: 168px; }
+    .pod.r2 { min-height: 142px; }
+    .pod.r3 { min-height: 128px; }
+  }
+  @media (max-width: 480px) {
+    .d-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-in">
+    <button type="button" class="brand" data-tab="home" aria-label="HIRYU SOUTEN Home">
+      <span class="brand-mark">HS</span>
+      <span>
+        <span class="brand-title" style="display:block;">HIRYU SOUTEN</span>
+        <span class="brand-sub" style="display:block;">飛龍蒼天</span>
+      </span>
+    </button>
+    <nav class="desktop" id="mainNav" aria-label="Main Navigation">
+      <button type="button" class="active" data-tab="home">HOME</button>
+      <button type="button" data-tab="players">PLAYERS</button>
+      <button type="button" data-tab="results">RESULTS</button>
+      <button type="button" data-tab="analytics">ANALYTICS</button>
+      <button type="button" data-tab="scrims">SCRIMS</button>
+      <button type="button" data-tab="guide">GUIDE</button>
+      <button type="button" data-tab="members">MEMBERS</button>
+    </nav>
+    <button type="button" class="menu-btn" id="menuOpenBtn" aria-label="Open menu">MENU</button>
+  </div>
+</header>
+
+<div class="drawer" id="mobileDrawer" aria-hidden="true">
+  <div class="drawer-in" id="drawerNav">
+    <div class="drawer-head">
+      <span class="cond" style="font-size:18px;font-weight:800;letter-spacing:0.1em;">/ MENU</span>
+      <button type="button" class="menu-btn" id="menuCloseBtn" style="display:inline-block;padding:3px 9px;">✕</button>
+    </div>
+    <button type="button" class="nav-item active" data-tab="home">HOME</button>
+    <button type="button" class="nav-item" data-tab="players">PLAYERS</button>
+    <button type="button" class="nav-item" data-tab="results">RESULTS</button>
+    <button type="button" class="nav-item" data-tab="analytics">ANALYTICS</button>
+    <button type="button" class="nav-item" data-tab="scrims">SCRIMS</button>
+    <button type="button" class="nav-item" data-tab="guide">GUIDE</button>
+    <button type="button" class="nav-item" data-tab="members">MEMBERS</button>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== HOME ==================== -->
+  <section class="tab-pane active" id="tab-home">
+    <div class="hero">
+      <div class="hero-kicker">COMMUNITY × COMPETITION × PLATFORM</div>
+      <h1 class="hero-title">飛龍蒼天 — Community × Competition × Platform.</h1>
+      <p class="hero-desc">69名・274試合・6大会の記録を残す。</p>
+      <div class="hero-actions">
+        <button type="button" class="btn-primary" data-jump="players">PLAYERS</button>
+        <button type="button" class="btn-ghost" data-jump="results">RESULTS</button>
+        <button type="button" class="btn-ghost" data-jump="guide">GUIDE</button>
+        <button type="button" class="btn-ghost" id="copyShareBtn">COPY SUMMARY</button>
+      </div>
+    </div>
+
+    <div class="sec-head first">
+      <h2 class="sec-title">DIVISIONS</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card accent-top">
+        <div class="card-tag">ACTIVE CORE</div>
+        <div class="card-title">PROSPIRITS A</div>
+        <div class="card-text">中日純正ペナント・トーナメント・対抗戦・全274試合ログ。</div>
+        <div style="margin-top:auto;padding-top:6px;">
+          <button type="button" class="btn-primary" style="width:100%;" data-jump="analytics">ANALYTICS</button>
+        </div>
+      </div>
+      <div class="card muted-top">
+        <div class="card-tag muted">PLANNED</div>
+        <div class="card-title">FPS / BR</div>
+        <div class="card-text">交流戦・カスタム・部門ランキングを順次展開予定。</div>
+      </div>
+      <div class="card muted-top">
+        <div class="card-tag muted">OPEN SLOT</div>
+        <div class="card-title">OTHER</div>
+        <div class="card-text">需要に応じて新設するマルチゲーム拡張枠。</div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2 class="sec-title">CULTURE &amp; LOG</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card accent-left">
+        <div class="card-tag">ABOUT</div>
+        <div class="card-title">ORG</div>
+        <div class="card-text">交流・競技・記録基盤を統合したハイブリッド組織。</div>
+      </div>
+      <div class="card accent-left">
+        <div class="card-tag">OB ARCHIVE</div>
+        <div class="card-title">HISTORY</div>
+        <div class="card-text">退団者も含めた全記録を永久保存。</div>
+      </div>
+      <div class="card accent-left">
+        <div class="card-tag">NEWS / LOG</div>
+        <div class="card-title">2026/12/30</div>
+        <div class="card-text">H.Public.xlsx 全52シート同期・v5公開。</div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div class="kpi"><div class="lbl">MEMBERS</div><div class="val num" id="kpiMembers">69</div><div class="sub">飛龍蒼天 44 / 飛蒼戦士 25</div></div>
+      <div class="kpi"><div class="lbl">MATCH LOGS</div><div class="val red num" id="kpiLogs">274</div><div class="sub">#11 / #9 / #7</div></div>
+      <div class="kpi"><div class="lbl">CAREER</div><div class="val num" id="kpiCareer">58</div><div class="sub">6 PENNANTS</div></div>
+      <div class="kpi"><div class="lbl">PENNANTS</div><div class="val gold num">6</div><div class="sub">#2 #5 #6 #7 #9 #11</div></div>
+    </div>
+
+    <div class="sec-head">
+      <h2 class="sec-title">HPI (MIN 6G)</h2>
+      <button type="button" class="sec-link" data-jump="analytics">ANALYTICS</button>
+    </div>
+    <div class="podium-wrap" id="homeHpiPodium"></div>
+
+    <div class="sec-head">
+      <h2 class="sec-title">HPI (NO MIN G)</h2>
+      <button type="button" class="sec-link" data-jump="guide">GUIDE</button>
+    </div>
+    <div class="podium-wrap" id="homeHpiAllPodium"></div>
+
+    <div class="grid-2">
+      <div>
+        <div class="sec-head">
+          <h2 class="sec-title" style="font-size:20px;">LATEST (#11)</h2>
+          <button type="button" class="sec-link" data-jump="scrims">SCRIMS</button>
+        </div>
+        <div id="homeStandings11"></div>
+      </div>
+      <div>
+        <div class="sec-head">
+          <h2 class="sec-title" style="font-size:20px;">STARTERS (MIN 6G)</h2>
+          <button type="button" class="sec-link" data-jump="analytics">ALL</button>
+        </div>
+        <div id="homeTopStarters"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PLAYERS ==================== -->
+  <section class="tab-pane" id="tab-players">
+    <div class="sec-head first">
+      <h2 class="sec-title">PLAYERS</h2>
+    </div>
+    <div class="controls">
+      <input type="text" id="playerSearch" placeholder="SEARCH PLAYER..." />
+    </div>
+    <div class="player-grid" id="playerGrid"></div>
+    <div id="playerDossier"></div>
+
+    <div class="sec-head">
+      <h2 class="sec-title">HEAD-TO-HEAD</h2>
+    </div>
+    <div class="card accent-left">
+      <div class="controls" style="margin-top:0;">
+        <select id="h2hA"></select>
+        <span class="cond" style="font-weight:800;color:var(--red);font-size:18px;">VS</span>
+        <select id="h2hB"></select>
+        <button type="button" class="btn-primary" id="h2hRunBtn">COMPARE</button>
+      </div>
+      <div id="h2hResult"></div>
+    </div>
+  </section>
+
+  <!-- ==================== RESULTS ==================== -->
+  <section class="tab-pane" id="tab-results">
+    <div class="sec-head first">
+      <h2 class="sec-title">RESULTS (<span id="resCountHead">274</span>)</h2>
+      <button type="button" class="btn-ghost" id="exportCsvBtn">CSV EXPORT</button>
+    </div>
+    <div class="controls">
+      <input type="text" id="resSearch" placeholder="PLAYER / OPP / STARTER..." />
+      <select id="resTourn">
+        <option value="ALL">ALL</option>
+        <option value="#11">#11</option>
+        <option value="#9">#9</option>
+        <option value="#7">#7</option>
+      </select>
+      <select id="resFilter">
+        <option value="ALL">ALL</option>
+        <option value="W">W</option>
+        <option value="L">L</option>
+        <option value="D">D</option>
+        <option value="HR">HR &gt; 0</option>
+        <option value="HRA">HRA &gt; 0</option>
+      </select>
+      <div class="view-toggle" id="resViewToggle">
+        <button type="button" class="chip active" data-view="table">TABLE</button>
+        <button type="button" class="chip" data-view="card">CARD</button>
+      </div>
+    </div>
+    <div id="resultsContainer"></div>
+  </section>
+
+  <!-- ==================== ANALYTICS ==================== -->
+  <section class="tab-pane" id="tab-analytics">
+    <div class="sec-head first">
+      <h2 class="sec-title">CAREER HPI (58)</h2>
+      <button type="button" class="sec-link" data-jump="guide">FORMULA</button>
+    </div>
+    <div class="controls">
+      <input type="text" id="anaSearch" placeholder="SEARCH PLAYER..." />
+      <select id="anaMinG">
+        <option value="1">MIN 1G</option>
+        <option value="6" selected>MIN 6G</option>
+        <option value="10">MIN 10G</option>
+      </select>
+    </div>
+    <div class="chip-bar" id="styleFilter">
+      <button type="button" class="chip active" data-style="ALL">ALL</button>
+      <button type="button" class="chip" data-style="COMPLETE">COMPLETE</button>
+      <button type="button" class="chip" data-style="SLUGGER">SLUGGER</button>
+      <button type="button" class="chip" data-style="WALL">WALL</button>
+      <button type="button" class="chip" data-style="GRINDER">GRINDER</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr id="analyticsHead">
+            <th>#</th>
+            <th>PLAYER</th>
+            <th>STYLE</th>
+            <th class="right sortable" data-sort="g">G</th>
+            <th class="right sortable" data-sort="ab">AB</th>
+            <th class="right sortable" data-sort="hr">HR</th>
+            <th class="right sortable" data-sort="ba">BA</th>
+            <th class="right sortable" data-sort="ops">OPS</th>
+            <th class="right sortable" data-sort="ip">IP</th>
+            <th class="right sortable" data-sort="era">ERA(3)</th>
+            <th class="right sortable sorted" data-sort="hpi">HPI</th>
+            <th class="right sortable" data-sort="clutch">CLUTCH</th>
+            <th>PENNANTS</th>
+          </tr>
+        </thead>
+        <tbody id="analyticsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="sec-head">
+      <h2 class="sec-title">STARTER META (268G)</h2>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr id="starterHead">
+            <th>#</th>
+            <th>TIER</th>
+            <th>STARTER</th>
+            <th class="right sortable sorted" data-st-sort="g">G</th>
+            <th class="right sortable" data-st-sort="w">W</th>
+            <th class="right sortable" data-st-sort="l">L</th>
+            <th class="right">D</th>
+            <th class="right sortable" data-st-sort="wp">WIN%</th>
+            <th>BAR</th>
+          </tr>
+        </thead>
+        <tbody id="startersBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== SCRIMS ==================== -->
+  <section class="tab-pane" id="tab-scrims">
+    <div class="sec-head first">
+      <h2 class="sec-title">SCRIMS</h2>
+      <div class="view-toggle" id="scrimViewToggle">
+        <button type="button" class="chip active" data-view="table">TABLE</button>
+        <button type="button" class="chip" data-view="card">CARD</button>
+      </div>
+    </div>
+    <div class="chip-bar" id="scrimFilter">
+      <button type="button" class="chip active" data-scrim="11">#11 (S5)</button>
+      <button type="button" class="chip" data-scrim="9">#9 (S4)</button>
+      <button type="button" class="chip" data-scrim="7">#7 (S3)</button>
+      <button type="button" class="chip" data-scrim="6">#6 (S2)</button>
+      <button type="button" class="chip" data-scrim="5">#5 (S1)</button>
+      <button type="button" class="chip" data-scrim="2">#2</button>
+    </div>
+    <div id="scrimTableWrap"></div>
+  </section>
+
+  <!-- ==================== GUIDE ==================== -->
+  <section class="tab-pane" id="tab-guide">
+    <div class="sec-head first">
+      <h2 class="sec-title">GUIDE</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card accent-top">
+        <div class="card-tag">01</div>
+        <div class="card-title">WHAT WE ARE</div>
+        <div class="card-text">プロスピA中日純正クランを核とした Community × Competition × Platform 組織。</div>
+      </div>
+      <div class="card accent-top">
+        <div class="card-tag">02</div>
+        <div class="card-title">ACTIVITIES</div>
+        <div class="card-text">ペナント、トーナメント、対抗戦、データ分析・アーカイブ運用。</div>
+      </div>
+      <div class="card accent-top">
+        <div class="card-tag">03</div>
+        <div class="card-title">WHO WE WELCOME</div>
+        <div class="card-text">階級不問。リスペクトを持って楽しみ、成長を共有できる方。</div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2 class="sec-title">METRICS</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card accent-left">
+        <div class="card-tag">HPI FORMULA</div>
+        <div class="card-title">HPI</div>
+        <div class="formula-box">HPI = OPS - ERA(3回)</div>
+        <div class="card-text">基準平均: OPS 0.922 / ERA(3回) 2.13。攻守を1指標で評価。</div>
+      </div>
+      <div class="card accent-left">
+        <div class="card-tag">QUALIFICATION</div>
+        <div class="card-title">MIN G vs NO MIN G</div>
+        <div class="card-text">規定あり（6G以上）＝安定評価。規定なし（1G以上）＝スポット参戦・爆発力評価。</div>
+      </div>
+      <div class="card accent-left">
+        <div class="card-tag">STYLE TAGS</div>
+        <div class="card-title">4 TYPES</div>
+        <div class="card-text">
+          <span class="badge COMPLETE">COMPLETE</span> OPS↑ &amp; ERA↓<br />
+          <span class="badge SLUGGER">SLUGGER</span> OPS↑ &amp; ERA↑<br />
+          <span class="badge WALL">WALL</span> OPS↓ &amp; ERA↓<br />
+          <span class="badge GRINDER">GRINDER</span> 挑戦・成長枠
+        </div>
+      </div>
+      <div class="card accent-left">
+        <div class="card-tag">CLUTCH</div>
+        <div class="card-title">GAP</div>
+        <div class="formula-box">CLUTCH = 内戦通算打率 - ランク戦打率</div>
+        <div class="card-text">本番での勝負強さを可視化。</div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2 class="sec-title">POLICY &amp; LINKS</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card accent-top">
+        <div class="card-tag">DATA POLICY</div>
+        <div class="card-title">OB ARCHIVE</div>
+        <div class="card-text">退団者・OBを含む全メンバーの記録を永久保存。</div>
+      </div>
+      <div class="card accent-top">
+        <div class="card-tag">LINKS</div>
+        <div class="card-title">CONTACT</div>
+        <div class="card-text">X: <b>@doradoracl73</b> / Discord: 飛龍蒼天公式サーバー</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MEMBERS ==================== -->
+  <section class="tab-pane" id="tab-members">
+    <div class="sec-head first">
+      <h2 class="sec-title">MEMBERS (69)</h2>
+    </div>
+    <div class="controls">
+      <input type="text" id="memberSearch" placeholder="NAME / NO..." />
+      <select id="memberGroup">
+        <option value="ALL">ALL</option>
+        <option value="飛龍蒼天">飛龍蒼天</option>
+        <option value="飛蒼戦士">飛蒼戦士</option>
+      </select>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr id="memberHead">
+            <th>GROUP</th>
+            <th class="sortable" data-m-sort="number">NO</th>
+            <th>NAME</th>
+            <th>RANK</th>
+            <th class="right sortable sorted" data-m-sort="avg">BA</th>
+            <th class="right sortable" data-m-sort="streak">STREAK</th>
+            <th class="right sortable" data-m-sort="ribbon">RIBBON</th>
+            <th class="right sortable" data-m-sort="junsei">JUNSEI</th>
+            <th class="right sortable" data-m-sort="world">WORLD</th>
+          </tr>
+        </thead>
+        <tbody id="membersBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  HIRYU SOUTEN | 飛龍蒼天 — H.Public.xlsx (52 Sheets / 69 Members / 58 Career / 274 Match Logs)
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  const DATA = {"meta":{"source":"H.Public.xlsx","sheets_count":52,"updated_at":"2026/12/30","members_total":69,"career_players_total":58,"career_pennants":["#2","#5","#6","#7","#9","#11"],"starter_games_total":268,"avg_ops":0.922,"avg_era":2.13,"game_logs_total":274},"members":[{"group":"飛龍蒼天","number":"0","name":"nmk95","key":"nmk","avg":0.314,"streak":8,"rankTitle":"達人七位","ribbon":0,"junsei":67,"world":null},{"group":"飛龍蒼天","number":"1","name":"かえでぃー","key":"かえでぃー","avg":0.309,"streak":6,"rankTitle":"玄人九位","ribbon":0,"junsei":11058,"world":null},{"group":"飛龍蒼天","number":"2","name":"ありた","key":"ありた","avg":0.596,"streak":11,"rankTitle":"球聖","ribbon":1,"junsei":1082,"world":12202},{"group":"飛龍蒼天","number":"3","name":"sio","key":"sio","avg":0.456,"streak":9,"rankTitle":"達人五位","ribbon":0,"junsei":133,"world":27215},{"group":"飛龍蒼天","number":"4","name":"縁@ゆっくり","key":"縁","avg":0.495,"streak":12,"rankTitle":"達人三位","ribbon":0,"junsei":null,"world":24483},{"group":"飛龍蒼天","number":"5","name":"ドラ虹くん","key":"ドラ虹くん","avg":0.411,"streak":8,"rankTitle":"達人七位","ribbon":0,"junsei":null,"world":null},{"group":"飛龍蒼天","number":"6","name":"のくたーん","key":"のくたーん","avg":0.607,"streak":35,"rankTitle":"名人三位","ribbon":7,"junsei":552,"world":8089},{"group":"飛龍蒼天","number":"10","name":"カミステ","key":"カミステ","avg":0.498,"streak":23,"rankTitle":"名人四位","ribbon":5,"junsei":341,"world":1477},{"group":"飛龍蒼天","number":"11","name":"Flora〆和","key":"Flora","avg":0.706,"streak":46,"rankTitle":"名人一位","ribbon":10,"junsei":null,"world":647},{"group":"飛龍蒼天","number":"12","name":"たじまじん✱✱とにぃ","key":"とにぃ","avg":0.625,"streak":22,"rankTitle":"球帝","ribbon":7,"junsei":1710,"world":5559},{"group":"飛龍蒼天","number":"14","name":"xAKx すと","key":"すと","avg":0.44,"streak":18,"rankTitle":"名人八位","ribbon":0,"junsei":null,"world":null},{"group":"飛龍蒼天","number":"15","name":"FRIEN","key":"FRIEN","avg":0.483,"streak":10,"rankTitle":"達人四位","ribbon":0,"junsei":null,"world":null},{"group":"飛龍蒼天","number":"16","name":"天ちゃん","key":"天ちゃん","avg":0.566,"streak":13,"rankTitle":"名人九位","ribbon":1,"junsei":18989,"world":null},{"group":"飛龍蒼天","number":"17","name":"伊10","key":"伊10","avg":0.575,"streak":16,"rankTitle":"球聖","ribbon":5,"junsei":2333,"world":2466},{"group":"飛龍蒼天","number":"18","name":"凡人大学生","key":"大学生","avg":0.713,"streak":45,"rankTitle":"球神","ribbon":3,"junsei":2839,"world":861},{"group":"飛龍蒼天","number":"20","name":"ざわわ","key":"ざわわ","avg":0.616,"streak":26,"rankTitle":"球帝","ribbon":17,"junsei":963,"world":1055},{"group":"飛龍蒼天","number":"22","name":"ティターンズ","key":"ティターンズ","avg":0.627,"streak":20,"rankTitle":"球聖","ribbon":5,"junsei":279,"world":2678},{"group":"飛龍蒼天","number":"24","name":"ゆううた","key":"ゆううた","avg":0.503,"streak":19,"rankTitle":"名人五位","ribbon":3,"junsei":123,"world":7214},{"group":"飛龍蒼天","number":"25","name":"saya","key":"saya","avg":0.314,"streak":9,"rankTitle":"玄人九位","ribbon":0,"junsei":null,"world":null},{"group":"飛龍蒼天","number":"26","name":"パリピってやつ","key":"パリピ","avg":0.666,"streak":31,"rankTitle":"球帝","ribbon":7,"junsei":2628,"world":2192},{"group":"飛龍蒼天","number":"27","name":"くーちゃん","key":"くーちゃん","avg":0.522,"streak":12,"rankTitle":"名人七位","ribbon":2,"junsei":382,"world":8372},{"group":"飛龍蒼天","number":"30","name":"ラメおじ","key":"ラメおじ","avg":0.766,"streak":67,"rankTitle":"球神","ribbon":15,"junsei":null,"world":463},{"group":"飛龍蒼天","number":"31","name":"ボリノスケ","key":"ボリノスケ","avg":0.518,"streak":11,"rankTitle":"名人八位","ribbon":2,"junsei":48,"world":8594},{"group":"飛龍蒼天","number":"33","name":"胃と腹","key":"胃と腹","avg":0.589,"streak":10,"rankTitle":"球聖","ribbon":5,"junsei":96,"world":3030},{"group":"飛龍蒼天","number":"34","name":"はるま","key":"はるま","avg":0.362,"streak":8,"rankTitle":"達人九位","ribbon":0,"junsei":null,"world":null},{"group":"飛龍蒼天","number":"40","name":"桃子君","key":"桃子君","avg":0.59,"streak":22,"rankTitle":"名人六位","ribbon":3,"junsei":null,"world":null},{"group":"飛龍蒼天","number":"41","name":"ラッコ","key":"ラッコ","avg":0.596,"streak":19,"rankTitle":"名人三位","ribbon":2,"junsei":null,"world":null},{"group":"飛龍蒼天","number":"44","name":"腹ペコドラゴンズ","key":"腹ペコ","avg":0.571,"streak":21,"rankTitle":"達人三位","ribbon":1,"junsei":null,"world":null},{"group":"飛龍蒼天","number":"45","name":"ローリング","key":"ローリング","avg":0.51,"streak":16,"rankTitle":"名人九位","ribbon":0,"junsei":7865,"world":null},{"group":"飛龍蒼天","number":"46","name":"Mr.ドラミ愛","key":"Mr.ドラミ愛","avg":0.58,"streak":26,"rankTitle":"球聖","ribbon":5,"junsei":null,"world":null},{"group":"飛龍蒼天","number":"54","name":"やるかず","key":"やるかず","avg":0.622,"streak":21,"rankTitle":"名人一位","ribbon":7,"junsei":1684,"world":2449},{"group":"飛龍蒼天","number":"55","name":"めめめ","key":"めめめ","avg":0.668,"streak":21,"rankTitle":"名人六位","ribbon":2,"junsei":null,"world":null},{"group":"飛龍蒼天","number":"58","name":"ハマムー","key":"ハマムー","avg":0.569,"streak":14,"rankTitle":"名人三位","ribbon":4,"junsei":416,"world":4509},{"group":"飛龍蒼天","number":"61","name":"りんな","key":"りんな","avg":0.563,"streak":16,"rankTitle":"名人七位","ribbon":4,"junsei":4908,"world":null},{"group":"飛龍蒼天","number":"63","name":"おっちょ","key":"おっちょ","avg":0.523,"streak":13,"rankTitle":"名人三位","ribbon":3,"junsei":null,"world":null},{"group":"飛龍蒼天","number":"66","name":"ドラみれど","key":"みれど","avg":0.637,"streak":38,"rankTitle":"名人三位","ribbon":3,"junsei":617,"world":2563},{"group":"飛龍蒼天","number":"76","name":"なるせ","key":"なるせ","avg":0.57,"streak":26,"rankTitle":"名人三位","ribbon":2,"junsei":1615,"world":6302},{"group":"飛龍蒼天","number":"88","name":"ドラふぁんふぁん","key":"ドラふぁん","avg":0.633,"streak":36,"rankTitle":"球王","ribbon":18,"junsei":null,"world":null},{"group":"飛龍蒼天","number":"90","name":"Soranji♪","key":"Soranji♪","avg":0.685,"streak":72,"rankTitle":"球王","ribbon":4,"junsei":9419,"world":964},{"group":"飛龍蒼天","number":"92","name":"多分、風。","key":"多分、風。","avg":0.631,"streak":29,"rankTitle":"名人四位","ribbon":9,"junsei":null,"world":null},{"group":"飛龍蒼天","number":"95","name":"イルカ〆青龍","key":"イルカ","avg":0.477,"streak":9,"rankTitle":"名人八位","ribbon":1,"junsei":2845,"world":null},{"group":"飛龍蒼天","number":"98","name":"きのぴー","key":"きのぴー","avg":0.403,"streak":10,"rankTitle":"玄人四位","ribbon":0,"junsei":4493,"world":27038},{"group":"飛龍蒼天","number":"99","name":"猫猫","key":"猫猫","avg":0.59,"streak":18,"rankTitle":"名人六位","ribbon":1,"junsei":null,"world":13358},{"group":"飛龍蒼天","number":"運営","name":"ベガ","key":"ベガ","avg":0.587,"streak":20,"rankTitle":"名人五位","ribbon":3,"junsei":null,"world":null},{"group":"飛蒼戦士","number":"60","name":"うどんじゅるり","key":"うどんじゅるり","avg":0.38,"streak":16,"rankTitle":"玄人八位","ribbon":0,"junsei":null,"world":null},{"group":"飛蒼戦士","number":"7","name":"カリオペの花嫁","key":"カリオペ","avg":0.406,"streak":12,"rankTitle":"達人七位","ribbon":0,"junsei":461,"world":27038},{"group":"飛蒼戦士","number":"3","name":"たかしぐみ","key":"たかしぐみ","avg":0.261,"streak":6,"rankTitle":"玄人八位","ribbon":0,"junsei":null,"world":null},{"group":"飛蒼戦士","number":"29","name":"Sa,Ru76","key":"Sa,Ru76","avg":0.333,"streak":11,"rankTitle":"達人三位","ribbon":0,"junsei":null,"world":null},{"group":"飛蒼戦士","number":"55","name":"パン","key":"パン","avg":0.602,"streak":10,"rankTitle":"名人五位","ribbon":0,"junsei":null,"world":null},{"group":"飛蒼戦士","number":"37","name":"ユーマチ","key":"ユーマチ","avg":0.682,"streak":35,"rankTitle":"球王","ribbon":6,"junsei":null,"world":null},{"group":"飛蒼戦士","number":"39","name":"どら猫","key":"どら猫","avg":0.456,"streak":8,"rankTitle":"達人三位","ribbon":0,"junsei":3985,"world":null},{"group":"飛蒼戦士","number":"3","name":"なっくん","key":"なっくん","avg":0.416,"streak":8,"rankTitle":"達人八位","ribbon":0,"junsei":null,"world":null},{"group":"飛蒼戦士","number":"44","name":"藤原氏","key":"藤原氏","avg":0.458,"streak":10,"rankTitle":"達人四位","ribbon":0,"junsei":160,"world":27038},{"group":"飛蒼戦士","number":"8","name":"かみ","key":"かみ","avg":0.549,"streak":14,"rankTitle":"名人九位","ribbon":7,"junsei":4475,"world":1500},{"group":"飛蒼戦士","number":"47","name":"フェデ","key":"フェデ","avg":0.575,"streak":17,"rankTitle":"達人三位","ribbon":3,"junsei":null,"world":null},{"group":"飛蒼戦士","number":"60","name":"うどんじゅるり","key":"うどんじゅるり","avg":0.38,"streak":16,"rankTitle":"玄人六位","ribbon":0,"junsei":12421,"world":null},{"group":"飛蒼戦士","number":"13","name":"なるーざ","key":"なるーざ","avg":0.433,"streak":11,"rankTitle":"名人八位","ribbon":0,"junsei":null,"world":null},{"group":"飛蒼戦士","number":"29","name":"名古屋くん","key":"名古屋くん","avg":0.466,"streak":6,"rankTitle":"達人七位","ribbon":0,"junsei":null,"world":null},{"group":"飛蒼戦士","number":"42","name":"佐々木由伸","key":"佐々木由伸","avg":0.356,"streak":7,"rankTitle":"達人七位","ribbon":0,"junsei":null,"world":null},{"group":"飛蒼戦士","number":"19","name":"だんだだん","key":"だんだだん","avg":0.485,"streak":12,"rankTitle":"名人六位","ribbon":4,"junsei":984,"world":10099},{"group":"飛蒼戦士","number":"21","name":"あきみち","key":"あきみち","avg":0.481,"streak":15,"rankTitle":"名人八位","ribbon":2,"junsei":679,"world":15095},{"group":"飛蒼戦士","number":"84","name":"球道くん","key":"球道くん","avg":0.627,"streak":36,"rankTitle":"球王","ribbon":6,"junsei":770,"world":2033},{"group":"飛蒼戦士","number":"42","name":"カリモンテ","key":"カリモンテ","avg":0.66,"streak":18,"rankTitle":"球帝","ribbon":4,"junsei":5918,"world":4206},{"group":"飛蒼戦士","number":"23","name":"西郷どん","key":"西郷どん","avg":0.532,"streak":10,"rankTitle":"名人八位","ribbon":0,"junsei":39,"world":null},{"group":"飛蒼戦士","number":"1","name":"主砲は岡林一択","key":"主砲は岡林一択","avg":0.406,"streak":6,"rankTitle":"玄人七位","ribbon":0,"junsei":null,"world":null},{"group":"飛蒼戦士","number":"68","name":"どらぴ","key":"どらぴ","avg":0.633,"streak":23,"rankTitle":"名人九位","ribbon":1,"junsei":null,"world":null},{"group":"飛蒼戦士","number":"9","name":"ぶたさん","key":"ぶたさん","avg":0.514,"streak":10,"rankTitle":"達人三位","ribbon":1,"junsei":7119,"world":null},{"group":"飛蒼戦士","number":"51","name":"すけーぷ","key":"すけーぷ","avg":0.5,"streak":17,"rankTitle":"名人八位","ribbon":1,"junsei":null,"world":null},{"group":"飛蒼戦士","number":"38","name":"失投失策エンペラーズ","key":"失投失策エンペラーズ","avg":0.427,"streak":8,"rankTitle":"達人六位","ribbon":0,"junsei":7739,"world":null}],"standings":{"11":[{"rank":1,"name":"ぶたを刻め１号店","g":13,"w":6,"l":5,"d":2,"wp":0.545,"ba":0.408,"era":1.688,"rs":33,"ra":21,"hr":9,"sdpg":0.923,"pexp":0.712},{"rank":2,"name":"こっちのかえでぃー","g":15,"w":7,"l":7,"d":1,"wp":0.5,"ba":0.401,"era":2.467,"rs":39,"ra":37,"hr":12,"sdpg":0.133,"pexp":0.526},{"rank":3,"name":"飛龍にハメ風吹かせます","g":13,"w":7,"l":5,"d":1,"wp":0.583,"ba":0.378,"era":1.917,"rs":32,"ra":23,"hr":9,"sdpg":0.692,"pexp":0.659},{"rank":4,"name":"そっちのかえでぃー","g":15,"w":6,"l":9,"d":0,"wp":0.4,"ba":0.365,"era":4.245,"rs":26,"ra":50,"hr":5,"sdpg":-1.6,"pexp":0.213}],"9":[{"rank":1,"name":"ティタさんには敵いません🫨","g":27,"w":14,"l":13,"d":0,"wp":0.519,"ba":0.409,"era":2.583,"rs":81,"ra":62,"hr":25,"sdpg":0.704,"pexp":0.631},{"rank":2,"name":"三度の飯より村上悠華","g":27,"w":14,"l":13,"d":0,"wp":0.519,"ba":0.417,"era":2.886,"rs":84,"ra":76,"hr":16,"sdpg":0.296,"pexp":0.55},{"rank":3,"name":"ボリボリ","g":27,"w":14,"l":13,"d":0,"wp":0.519,"ba":0.367,"era":2.25,"rs":56,"ra":51,"hr":12,"sdpg":0.185,"pexp":0.547},{"rank":4,"name":"バントズッコケだいすきーず","g":27,"w":12,"l":15,"d":0,"wp":0.444,"ba":0.349,"era":3.412,"rs":53,"ra":80,"hr":7,"sdpg":-1.0,"pexp":0.305}],"7":[{"rank":1,"name":"ネタ木下","g":30,"w":17,"l":13,"d":0,"wp":0.567,"ba":0.403,"era":2.407,"rs":93,"ra":76,"hr":17,"sdpg":0.567,"pexp":0.6},{"rank":2,"name":"寝たーんず","g":30,"w":16,"l":14,"d":0,"wp":0.533,"ba":0.392,"era":3.134,"rs":97,"ra":91,"hr":26,"sdpg":0.2,"pexp":0.532},{"rank":3,"name":"中日ぬんぬんズ","g":30,"w":14,"l":16,"d":0,"wp":0.467,"ba":0.398,"era":3.635,"rs":80,"ra":86,"hr":21,"sdpg":-0.2,"pexp":0.464},{"rank":4,"name":"パリぴっぴ軍団","g":30,"w":13,"l":17,"d":0,"wp":0.433,"ba":0.391,"era":3.696,"rs":85,"ra":98,"hr":18,"sdpg":-0.433,"pexp":0.429}],"6":[{"rank":1,"name":"糸原組(株)","g":18,"w":11,"l":7,"d":0,"wp":0.611,"ba":0.361,"era":1.609,"rs":39,"ra":27,"hr":15,"sdpg":0.667,"pexp":0.676},{"rank":2,"name":"俺の青リボンは亡命ベビーカー","g":18,"w":10,"l":8,"d":0,"wp":0.556,"ba":0.386,"era":2.875,"rs":47,"ra":46,"hr":14,"sdpg":0.056,"pexp":0.511},{"rank":3,"name":"チームねんちょうさん","g":18,"w":8,"l":10,"d":0,"wp":0.444,"ba":0.355,"era":2.587,"rs":44,"ra":46,"hr":10,"sdpg":-0.111,"pexp":0.478},{"rank":4,"name":"上林 GET THE TOP REVENGE","g":18,"w":7,"l":11,"d":0,"wp":0.389,"ba":0.332,"era":2.83,"rs":39,"ra":50,"hr":13,"sdpg":-0.611,"pexp":0.378}],"5":[{"rank":1,"name":"おねぎから国民を守る党","g":25,"w":20,"l":4,"d":1,"wp":0.833,"ba":null,"era":null,"rs":null,"ra":null,"hr":null,"sdpg":0.0,"pexp":null},{"rank":2,"name":"胃と腹と愉快な仲間たち","g":25,"w":12,"l":7,"d":6,"wp":0.632,"ba":null,"era":null,"rs":null,"ra":null,"hr":null,"sdpg":0.0,"pexp":null},{"rank":3,"name":"上林 GET THE TOP","g":25,"w":9,"l":11,"d":5,"wp":0.45,"ba":null,"era":null,"rs":null,"ra":null,"hr":null,"sdpg":0.0,"pexp":null},{"rank":4,"name":"Netarn's","g":25,"w":9,"l":13,"d":3,"wp":0.409,"ba":null,"era":null,"rs":null,"ra":null,"hr":null,"sdpg":0.0,"pexp":null},{"rank":5,"name":"木下の可愛い政見放送をみてね","g":25,"w":6,"l":11,"d":8,"wp":0.353,"ba":null,"era":null,"rs":null,"ra":null,"hr":null,"sdpg":0.0,"pexp":null},{"rank":6,"name":"🐉名古屋ドラゴンズ🐉","g":25,"w":7,"l":16,"d":2,"wp":0.304,"ba":null,"era":null,"rs":null,"ra":null,"hr":null,"sdpg":0.0,"pexp":null}],"2":[{"rank":1,"name":"D","g":12,"w":7,"l":5,"d":0,"wp":0.583,"ba":0.333,"era":1.25,"rs":21,"ra":15,"hr":3,"sdpg":0.5,"pexp":0.662},{"rank":2,"name":"B","g":12,"w":6,"l":5,"d":1,"wp":0.545,"ba":0.375,"era":2.123,"rs":33,"ra":25,"hr":6,"sdpg":0.667,"pexp":0.635},{"rank":3,"name":"A","g":12,"w":6,"l":6,"d":0,"wp":0.5,"ba":0.395,"era":3.257,"rs":40,"ra":38,"hr":1,"sdpg":0.167,"pexp":0.526},{"rank":4,"name":"C","g":12,"w":6,"l":6,"d":0,"wp":0.5,"ba":0.286,"era":2.483,"rs":24,"ra":32,"hr":5,"sdpg":-0.667,"pexp":0.36},{"rank":5,"name":"E","g":12,"w":4,"l":7,"d":1,"wp":0.364,"ba":0.282,"era":2.163,"rs":16,"ra":25,"hr":2,"sdpg":-0.75,"pexp":0.291}]},"starters":[{"name":"小笠原","g":50,"w":23,"l":27,"d":0,"wp":0.46},{"name":"柳","g":34,"w":23,"l":11,"d":0,"wp":0.676},{"name":"大野","g":32,"w":17,"l":15,"d":0,"wp":0.531},{"name":"涌井","g":30,"w":19,"l":11,"d":0,"wp":0.633},{"name":"髙橋","g":30,"w":13,"l":16,"d":1,"wp":0.448},{"name":"松葉","g":21,"w":9,"l":12,"d":0,"wp":0.429},{"name":"ロドリゲス","g":16,"w":6,"l":8,"d":2,"wp":0.429},{"name":"勝野","g":10,"w":3,"l":6,"d":1,"wp":0.333},{"name":"福谷","g":9,"w":5,"l":4,"d":0,"wp":0.556},{"name":"吉見","g":7,"w":1,"l":6,"d":0,"wp":0.143},{"name":"野口","g":6,"w":5,"l":1,"d":0,"wp":0.833},{"name":"仲地","g":5,"w":1,"l":4,"d":0,"wp":0.2},{"name":"権藤","g":4,"w":2,"l":2,"d":0,"wp":0.5},{"name":"浅尾","g":3,"w":1,"l":2,"d":0,"wp":0.333},{"name":"メヒア","g":2,"w":1,"l":1,"d":0,"wp":0.5},{"name":"鈴木","g":2,"w":0,"l":2,"d":0,"wp":0.0},{"name":"松坂","g":1,"w":1,"l":0,"d":0,"wp":1.0},{"name":"今中","g":1,"w":1,"l":0,"d":0,"wp":1.0},{"name":"橋本","g":1,"w":1,"l":0,"d":0,"wp":1.0},{"name":"梅野","g":1,"w":1,"l":0,"d":0,"wp":1.0},{"name":"鈴木博","g":1,"w":0,"l":1,"d":0,"wp":0.0},{"name":"川上","g":1,"w":0,"l":1,"d":0,"wp":0.0},{"name":"山本昌","g":1,"w":0,"l":1,"d":0,"wp":0.0}],"career_analytics":[{"name":"めめめ","g":6,"w":5,"l":1,"d":0,"ab":93,"h":54,"hr":9,"rbi":16,"ip":16.3,"ba":0.581,"obp":0.579,"slg":1.032,"ops":1.611,"era":0.18,"whip":1.16,"hpi":1.428,"rankAvg":0.668,"clutch":-0.087,"style":"COMPLETE","tournaments":["#9","#11"]},{"name":"なろた","g":2,"w":1,"l":1,"d":0,"ab":23,"h":11,"hr":0,"rbi":0,"ip":6.3,"ba":0.478,"obp":0.478,"slg":0.609,"ops":1.087,"era":0.0,"whip":0.16,"hpi":1.087,"rankAvg":null,"clutch":null,"style":"COMPLETE","tournaments":["#2"]},{"name":"フェデ","g":4,"w":4,"l":0,"d":0,"ab":52,"h":20,"hr":4,"rbi":18,"ip":12.0,"ba":0.385,"obp":0.4,"slg":0.75,"ops":1.15,"era":0.25,"whip":0.83,"hpi":0.9,"rankAvg":0.575,"clutch":-0.19,"style":"COMPLETE","tournaments":["#9"]},{"name":"Soranji♪","g":8,"w":3,"l":5,"d":0,"ab":101,"h":41,"hr":3,"rbi":9,"ip":22.7,"ba":0.406,"obp":0.408,"slg":0.604,"ops":1.012,"era":0.53,"whip":1.1,"hpi":0.482,"rankAvg":0.685,"clutch":-0.279,"style":"COMPLETE","tournaments":["#9","#11"]},{"name":"ラッコ","g":2,"w":2,"l":0,"d":0,"ab":21,"h":10,"hr":0,"rbi":5,"ip":6.0,"ba":0.476,"obp":0.476,"slg":0.714,"ops":1.19,"era":1.0,"whip":1.5,"hpi":0.19,"rankAvg":0.596,"clutch":-0.12,"style":"COMPLETE","tournaments":["#2"]},{"name":"nmk","g":3,"w":1,"l":2,"d":0,"ab":27,"h":7,"hr":0,"rbi":2,"ip":8.0,"ba":0.259,"obp":0.259,"slg":0.259,"ops":0.519,"era":0.37,"whip":0.88,"hpi":0.146,"rankAvg":0.314,"clutch":-0.055,"style":"WALL","tournaments":["#9"]},{"name":"ローリング","g":3,"w":1,"l":2,"d":0,"ab":37,"h":14,"hr":0,"rbi":6,"ip":7.0,"ba":0.378,"obp":0.395,"slg":0.541,"ops":0.935,"era":0.86,"whip":1.43,"hpi":0.078,"rankAvg":0.51,"clutch":-0.132,"style":"COMPLETE","tournaments":["#9"]},{"name":"パン","g":3,"w":3,"l":0,"d":0,"ab":37,"h":14,"hr":2,"rbi":8,"ip":9.0,"ba":0.378,"obp":0.395,"slg":0.676,"ops":1.07,"era":1.0,"whip":1.33,"hpi":0.07,"rankAvg":0.602,"clutch":-0.224,"style":"COMPLETE","tournaments":["#2"]},{"name":"球道くん","g":10,"w":7,"l":3,"d":0,"ab":143,"h":60,"hr":8,"rbi":38,"ip":30.0,"ba":0.42,"obp":0.419,"slg":0.706,"ops":1.125,"era":1.1,"whip":1.17,"hpi":0.025,"rankAvg":0.627,"clutch":-0.207,"style":"COMPLETE","tournaments":["#7","#9"]},{"name":"西郷どん","g":4,"w":1,"l":1,"d":0,"ab":53,"h":12,"hr":0,"rbi":2,"ip":14.7,"ba":0.226,"obp":0.255,"slg":0.283,"ops":0.538,"era":0.61,"whip":1.43,"hpi":-0.075,"rankAvg":0.532,"clutch":-0.306,"style":"WALL","tournaments":["#2","#5"]},{"name":"パリピ","g":19,"w":14,"l":3,"d":0,"ab":244,"h":116,"hr":27,"rbi":78,"ip":45.0,"ba":0.475,"obp":0.492,"slg":0.893,"ops":1.386,"era":1.47,"whip":1.56,"hpi":-0.081,"rankAvg":0.666,"clutch":-0.191,"style":"COMPLETE","tournaments":["#2","#5","#6","#7","#9"]},{"name":"腹ペコ","g":3,"w":0,"l":3,"d":0,"ab":37,"h":9,"hr":0,"rbi":7,"ip":10.0,"ba":0.243,"obp":0.237,"slg":0.27,"ops":0.507,"era":0.6,"whip":1.5,"hpi":-0.093,"rankAvg":0.571,"clutch":-0.328,"style":"WALL","tournaments":["#9"]},{"name":"だんだだん","g":6,"w":2,"l":1,"d":0,"ab":86,"h":33,"hr":5,"rbi":20,"ip":18.7,"ba":0.384,"obp":0.398,"slg":0.709,"ops":1.107,"era":1.29,"whip":1.18,"hpi":-0.18,"rankAvg":0.485,"clutch":-0.101,"style":"COMPLETE","tournaments":["#5","#6"]},{"name":"やるかず","g":16,"w":11,"l":5,"d":0,"ab":217,"h":96,"hr":12,"rbi":45,"ip":44.7,"ba":0.442,"obp":0.444,"slg":0.719,"ops":1.163,"era":1.41,"whip":1.39,"hpi":-0.247,"rankAvg":0.622,"clutch":-0.18,"style":"COMPLETE","tournaments":["#7","#9","#11"]},{"name":"大学生","g":13,"w":9,"l":4,"d":0,"ab":165,"h":67,"hr":9,"rbi":37,"ip":38.0,"ba":0.406,"obp":0.408,"slg":0.685,"ops":1.093,"era":1.34,"whip":1.24,"hpi":-0.25,"rankAvg":0.713,"clutch":-0.307,"style":"COMPLETE","tournaments":["#7","#9","#11"]},{"name":"ラメおじ","g":17,"w":11,"l":5,"d":0,"ab":209,"h":98,"hr":10,"rbi":39,"ip":43.3,"ba":0.469,"obp":0.486,"slg":0.737,"ops":1.223,"era":1.52,"whip":1.38,"hpi":-0.3,"rankAvg":0.766,"clutch":-0.297,"style":"COMPLETE","tournaments":["#2","#5","#6","#7","#9","#11"]},{"name":"胃と腹","g":21,"w":14,"l":5,"d":0,"ab":259,"h":117,"hr":26,"rbi":69,"ip":56.3,"ba":0.452,"obp":0.47,"slg":0.919,"ops":1.389,"era":1.86,"whip":1.86,"hpi":-0.474,"rankAvg":0.589,"clutch":-0.137,"style":"COMPLETE","tournaments":["#2","#5","#6","#7","#9","#11"]},{"name":"カリモンテ","g":10,"w":4,"l":6,"d":0,"ab":142,"h":57,"hr":5,"rbi":26,"ip":25.3,"ba":0.401,"obp":0.411,"slg":0.641,"ops":1.052,"era":1.54,"whip":1.82,"hpi":-0.488,"rankAvg":0.66,"clutch":-0.259,"style":"COMPLETE","tournaments":["#7","#9"]},{"name":"Flora","g":13,"w":9,"l":2,"d":0,"ab":187,"h":101,"hr":12,"rbi":58,"ip":35.0,"ba":0.54,"obp":0.552,"slg":0.882,"ops":1.434,"era":1.97,"whip":1.49,"hpi":-0.536,"rankAvg":0.706,"clutch":-0.166,"style":"COMPLETE","tournaments":["#5","#6","#7","#9"]},{"name":"なるせ","g":14,"w":8,"l":3,"d":2,"ab":208,"h":81,"hr":11,"rbi":35,"ip":46.0,"ba":0.389,"obp":0.395,"slg":0.635,"ops":1.03,"era":1.57,"whip":1.5,"hpi":-0.537,"rankAvg":0.57,"clutch":-0.181,"style":"COMPLETE","tournaments":["#5","#6","#7","#9","#11"]},{"name":"佐々木由伸","g":3,"w":0,"l":3,"d":0,"ab":33,"h":5,"hr":0,"rbi":2,"ip":9.7,"ba":0.152,"obp":0.176,"slg":0.182,"ops":0.358,"era":0.93,"whip":1.14,"hpi":-0.572,"rankAvg":0.356,"clutch":-0.204,"style":"WALL","tournaments":["#2"]},{"name":"ざわわ","g":16,"w":10,"l":5,"d":0,"ab":216,"h":80,"hr":8,"rbi":35,"ip":47.3,"ba":0.37,"obp":0.383,"slg":0.62,"ops":1.003,"era":1.58,"whip":1.25,"hpi":-0.58,"rankAvg":0.616,"clutch":-0.246,"style":"COMPLETE","tournaments":["#5","#6","#7","#9","#11"]},{"name":"ありた","g":6,"w":4,"l":2,"d":0,"ab":75,"h":25,"hr":2,"rbi":3,"ip":19.7,"ba":0.333,"obp":0.342,"slg":0.493,"ops":0.835,"era":1.53,"whip":1.22,"hpi":-0.692,"rankAvg":0.596,"clutch":-0.263,"style":"WALL","tournaments":["#6","#11"]},{"name":"きのぴー","g":7,"w":2,"l":5,"d":0,"ab":76,"h":19,"hr":1,"rbi":3,"ip":19.7,"ba":0.25,"obp":0.26,"slg":0.342,"ops":0.602,"era":1.37,"whip":1.12,"hpi":-0.771,"rankAvg":0.403,"clutch":-0.153,"style":"WALL","tournaments":["#9","#11"]},{"name":"くーちゃん","g":13,"w":4,"l":7,"d":0,"ab":167,"h":58,"hr":11,"rbi":32,"ip":39.7,"ba":0.347,"obp":0.366,"slg":0.623,"ops":0.989,"era":1.82,"whip":1.51,"hpi":-0.828,"rankAvg":0.522,"clutch":-0.175,"style":"COMPLETE","tournaments":["#5","#6","#7","#9"]},{"name":"藤原氏","g":3,"w":1,"l":1,"d":0,"ab":34,"h":11,"hr":1,"rbi":4,"ip":9.0,"ba":0.324,"obp":0.324,"slg":0.5,"ops":0.824,"era":1.67,"whip":1.44,"hpi":-0.843,"rankAvg":0.458,"clutch":-0.134,"style":"WALL","tournaments":["#5","#6"]},{"name":"のくたーん","g":7,"w":5,"l":2,"d":0,"ab":91,"h":37,"hr":3,"rbi":18,"ip":20.7,"ba":0.407,"obp":0.427,"slg":0.571,"ops":0.999,"era":1.89,"whip":1.21,"hpi":-0.888,"rankAvg":0.607,"clutch":-0.2,"style":"COMPLETE","tournaments":["#7","#9"]},{"name":"ボリノスケ","g":15,"w":7,"l":6,"d":0,"ab":195,"h":70,"hr":7,"rbi":30,"ip":44.0,"ba":0.359,"obp":0.381,"slg":0.559,"ops":0.94,"era":1.91,"whip":1.43,"hpi":-0.97,"rankAvg":0.518,"clutch":-0.159,"style":"COMPLETE","tournaments":["#2","#5","#6","#7","#9"]},{"name":"すと","g":4,"w":0,"l":4,"d":0,"ab":46,"h":12,"hr":1,"rbi":3,"ip":11.0,"ba":0.261,"obp":0.277,"slg":0.348,"ops":0.624,"era":1.64,"whip":1.64,"hpi":-1.013,"rankAvg":0.44,"clutch":-0.179,"style":"WALL","tournaments":["#9","#11"]},{"name":"桃子君","g":7,"w":2,"l":1,"d":0,"ab":103,"h":46,"hr":2,"rbi":29,"ip":21.0,"ba":0.447,"obp":0.482,"slg":0.641,"ops":1.123,"era":2.14,"whip":1.9,"hpi":-1.02,"rankAvg":0.59,"clutch":-0.143,"style":"SLUGGER","tournaments":["#2","#5"]},{"name":"すけーぷ","g":8,"w":4,"l":3,"d":0,"ab":107,"h":32,"hr":5,"rbi":19,"ip":25.0,"ba":0.299,"obp":0.312,"slg":0.533,"ops":0.845,"era":1.92,"whip":1.84,"hpi":-1.075,"rankAvg":0.5,"clutch":-0.201,"style":"WALL","tournaments":["#2","#5","#6"]},{"name":"みれど","g":6,"w":0,"l":3,"d":0,"ab":93,"h":40,"hr":5,"rbi":20,"ip":18.7,"ba":0.43,"obp":0.432,"slg":0.72,"ops":1.152,"era":2.25,"whip":1.66,"hpi":-1.098,"rankAvg":0.637,"clutch":-0.207,"style":"SLUGGER","tournaments":["#5","#6"]},{"name":"ティターンズ","g":15,"w":8,"l":6,"d":0,"ab":184,"h":69,"hr":11,"rbi":32,"ip":42.0,"ba":0.375,"obp":0.384,"slg":0.647,"ops":1.031,"era":2.14,"whip":1.48,"hpi":-1.112,"rankAvg":0.627,"clutch":-0.252,"style":"SLUGGER","tournaments":["#2","#5","#6","#7","#9","#11"]},{"name":"ハマムー","g":10,"w":5,"l":5,"d":0,"ab":120,"h":57,"hr":11,"rbi":22,"ip":24.3,"ba":0.475,"obp":0.463,"slg":0.867,"ops":1.33,"era":2.47,"whip":2.01,"hpi":-1.137,"rankAvg":0.569,"clutch":-0.094,"style":"SLUGGER","tournaments":["#7","#9","#11"]},{"name":"あきみち","g":9,"w":3,"l":2,"d":0,"ab":116,"h":49,"hr":10,"rbi":34,"ip":24.7,"ba":0.422,"obp":0.446,"slg":0.802,"ops":1.248,"era":2.43,"whip":1.7,"hpi":-1.185,"rankAvg":0.481,"clutch":-0.059,"style":"SLUGGER","tournaments":["#5","#6","#7"]},{"name":"主砲は岡林一択","g":1,"w":0,"l":1,"d":0,"ab":10,"h":1,"hr":0,"rbi":0,"ip":2.0,"ba":0.1,"obp":0.1,"slg":0.2,"ops":0.3,"era":1.5,"whip":2.0,"hpi":-1.2,"rankAvg":0.406,"clutch":-0.306,"style":"WALL","tournaments":["#2"]},{"name":"おっちょ","g":11,"w":2,"l":8,"d":0,"ab":141,"h":36,"hr":4,"rbi":14,"ip":33.3,"ba":0.255,"obp":0.261,"slg":0.411,"ops":0.672,"era":1.89,"whip":1.74,"hpi":-1.218,"rankAvg":0.523,"clutch":-0.268,"style":"WALL","tournaments":["#5","#6","#7","#9","#11"]},{"name":"ぶたさん","g":10,"w":3,"l":6,"d":0,"ab":139,"h":45,"hr":2,"rbi":14,"ip":30.3,"ba":0.324,"obp":0.352,"slg":0.482,"ops":0.834,"era":2.08,"whip":1.32,"hpi":-1.243,"rankAvg":0.514,"clutch":-0.19,"style":"WALL","tournaments":["#5","#6","#7","#9","#11"]},{"name":"猫猫","g":5,"w":1,"l":3,"d":0,"ab":62,"h":21,"hr":1,"rbi":8,"ip":13.0,"ba":0.339,"obp":0.382,"slg":0.468,"ops":0.85,"era":2.31,"whip":1.54,"hpi":-1.457,"rankAvg":0.59,"clutch":-0.251,"style":"GRINDER","tournaments":["#2","#5"]},{"name":"かみ","g":9,"w":2,"l":5,"d":0,"ab":121,"h":50,"hr":2,"rbi":27,"ip":24.0,"ba":0.413,"obp":0.425,"slg":0.612,"ops":1.037,"era":2.87,"whip":1.79,"hpi":-1.836,"rankAvg":0.549,"clutch":-0.136,"style":"SLUGGER","tournaments":["#2","#5","#7"]},{"name":"かえでぃー","g":4,"w":0,"l":3,"d":1,"ab":34,"h":1,"hr":0,"rbi":0,"ip":9.0,"ba":0.029,"obp":0.083,"slg":0.029,"ops":0.113,"era":2.0,"whip":1.78,"hpi":-1.887,"rankAvg":0.309,"clutch":-0.28,"style":"WALL","tournaments":["#9","#11"]},{"name":"ゆううた","g":11,"w":1,"l":7,"d":0,"ab":140,"h":41,"hr":6,"rbi":18,"ip":32.7,"ba":0.293,"obp":0.308,"slg":0.507,"ops":0.815,"era":2.76,"whip":1.56,"hpi":-1.942,"rankAvg":0.503,"clutch":-0.21,"style":"GRINDER","tournaments":["#2","#5","#6","#7"]},{"name":"paddle","g":3,"w":2,"l":1,"d":0,"ab":45,"h":14,"hr":2,"rbi":11,"ip":9.3,"ba":0.311,"obp":0.304,"slg":0.533,"ops":0.838,"era":2.89,"whip":1.93,"hpi":-2.055,"rankAvg":null,"clutch":null,"style":"GRINDER","tournaments":["#7","#9"]},{"name":"とにぃ","g":16,"w":6,"l":8,"d":0,"ab":176,"h":63,"hr":7,"rbi":28,"ip":40.7,"ba":0.358,"obp":0.374,"slg":0.58,"ops":0.953,"era":3.02,"whip":1.94,"hpi":-2.07,"rankAvg":0.625,"clutch":-0.267,"style":"SLUGGER","tournaments":["#5","#6","#7","#9","#11"]},{"name":"伊10","g":11,"w":4,"l":6,"d":0,"ab":142,"h":54,"hr":8,"rbi":28,"ip":32.7,"ba":0.38,"obp":0.396,"slg":0.655,"ops":1.051,"era":3.31,"whip":2.11,"hpi":-2.256,"rankAvg":0.575,"clutch":-0.195,"style":"SLUGGER","tournaments":["#2","#5","#6","#7"]},{"name":"カミステ","g":9,"w":3,"l":6,"d":0,"ab":92,"h":31,"hr":4,"rbi":17,"ip":23.3,"ba":0.337,"obp":0.347,"slg":0.511,"ops":0.858,"era":3.34,"whip":2.19,"hpi":-2.485,"rankAvg":0.498,"clutch":-0.161,"style":"GRINDER","tournaments":["#7","#9"]},{"name":"カリオペ","g":2,"w":0,"l":2,"d":0,"ab":31,"h":9,"hr":2,"rbi":4,"ip":7.0,"ba":0.29,"obp":0.312,"slg":0.613,"ops":0.925,"era":3.43,"whip":2.14,"hpi":-2.505,"rankAvg":0.406,"clutch":-0.116,"style":"SLUGGER","tournaments":["#6"]},{"name":"木下","g":10,"w":3,"l":6,"d":0,"ab":98,"h":22,"hr":1,"rbi":9,"ip":26.0,"ba":0.224,"obp":0.262,"slg":0.286,"ops":0.548,"era":3.12,"whip":2.0,"hpi":-2.569,"rankAvg":null,"clutch":null,"style":"GRINDER","tournaments":["#2","#5","#6","#7"]},{"name":"ドラふぁん","g":3,"w":1,"l":2,"d":0,"ab":36,"h":13,"hr":2,"rbi":0,"ip":6.3,"ba":0.361,"obp":0.378,"slg":0.583,"ops":0.962,"era":3.79,"whip":2.37,"hpi":-2.828,"rankAvg":0.633,"clutch":-0.272,"style":"SLUGGER","tournaments":["#11"]},{"name":"FRIEN","g":2,"w":0,"l":1,"d":1,"ab":32,"h":11,"hr":2,"rbi":0,"ip":7.0,"ba":0.344,"obp":0.382,"slg":0.594,"ops":0.976,"era":3.86,"whip":2.29,"hpi":-2.881,"rankAvg":0.483,"clutch":-0.139,"style":"SLUGGER","tournaments":["#11"]},{"name":"ささよし","g":1,"w":0,"l":0,"d":0,"ab":12,"h":4,"hr":1,"rbi":2,"ip":3.0,"ba":0.333,"obp":0.308,"slg":0.583,"ops":0.891,"era":4.0,"whip":2.33,"hpi":-3.109,"rankAvg":null,"clutch":null,"style":"GRINDER","tournaments":["#5"]},{"name":"縁","g":8,"w":1,"l":6,"d":0,"ab":96,"h":27,"hr":1,"rbi":16,"ip":22.7,"ba":0.281,"obp":0.293,"slg":0.417,"ops":0.71,"era":3.97,"whip":2.38,"hpi":-3.26,"rankAvg":0.495,"clutch":-0.214,"style":"GRINDER","tournaments":["#2","#5","#6","#9"]},{"name":"イルカ","g":8,"w":1,"l":6,"d":0,"ab":91,"h":33,"hr":4,"rbi":10,"ip":19.0,"ba":0.363,"obp":0.376,"slg":0.593,"ops":0.97,"era":4.26,"whip":2.47,"hpi":-3.293,"rankAvg":0.477,"clutch":-0.114,"style":"SLUGGER","tournaments":["#5","#6","#7","#11"]},{"name":"どらぴ","g":2,"w":0,"l":2,"d":0,"ab":17,"h":2,"hr":0,"rbi":0,"ip":5.0,"ba":0.118,"obp":0.118,"slg":0.176,"ops":0.294,"era":3.6,"whip":2.2,"hpi":-3.306,"rankAvg":0.633,"clutch":-0.515,"style":"GRINDER","tournaments":["#6"]},{"name":"saya","g":12,"w":1,"l":10,"d":0,"ab":113,"h":22,"hr":2,"rbi":4,"ip":26.7,"ba":0.195,"obp":0.216,"slg":0.301,"ops":0.516,"era":3.82,"whip":1.99,"hpi":-3.307,"rankAvg":0.314,"clutch":-0.119,"style":"GRINDER","tournaments":["#2","#5","#6","#7","#9","#11"]},{"name":"天ちゃん","g":5,"w":3,"l":2,"d":0,"ab":62,"h":28,"hr":2,"rbi":6,"ip":14.0,"ba":0.452,"obp":0.444,"slg":0.613,"ops":1.057,"era":4.71,"whip":2.21,"hpi":-3.656,"rankAvg":0.566,"clutch":-0.114,"style":"SLUGGER","tournaments":["#9","#11"]},{"name":"名古屋くん","g":1,"w":0,"l":0,"d":0,"ab":12,"h":4,"hr":0,"rbi":2,"ip":2.0,"ba":0.333,"obp":0.333,"slg":0.5,"ops":0.833,"era":4.5,"whip":1.5,"hpi":-3.667,"rankAvg":0.466,"clutch":-0.133,"style":"GRINDER","tournaments":["#5"]},{"name":"りんな","g":2,"w":0,"l":2,"d":0,"ab":14,"h":1,"hr":0,"rbi":0,"ip":3.7,"ba":0.071,"obp":0.071,"slg":0.143,"ops":0.214,"era":8.18,"whip":3.27,"hpi":-7.969,"rankAvg":0.563,"clutch":-0.492,"style":"GRINDER","tournaments":["#11"]}],"game_logs":[{"t":"#11","date":"2/21","p":"胃と腹","o":"ティターンズ","st":"涌井","res":"L","rs":1,"ra":6,"ab":9,"h":4,"hr":1,"ha":8,"er":6,"hra":1},{"t":"#11","date":"2/12","p":"ありた","o":"おっちょ","st":"ロドリゲス","res":"L","rs":0,"ra":4,"ab":12,"h":4,"hr":0,"ha":7,"er":4,"hra":0},{"t":"#11","date":"2/13","p":"かえでぃー","o":"なるせ","st":"勝野","res":"D","rs":0,"ra":0,"ab":12,"h":0,"hr":0,"ha":2,"er":0,"hra":0},{"t":"#11","date":"2/19","p":"イルカ","o":"ドラふぁん","st":"涌井","res":"L","rs":2,"ra":5,"ab":13,"h":5,"hr":1,"ha":7,"er":5,"hra":2},{"t":"#11","date":"2/19","p":"めめめ","o":"天ちゃん","st":"髙橋","res":"W","rs":18,"ra":0,"ab":29,"h":22,"hr":3,"ha":5,"er":0,"hra":0},{"t":"#11","date":"2/25","p":"ざわわ","o":"やるかず","st":"野口","res":"W","rs":2,"ra":1,"ab":11,"h":4,"hr":1,"ha":5,"er":1,"hra":0},{"t":"#11","date":"3/1","p":"めめめ","o":"Soranji♪","st":"涌井","res":"W","rs":1,"ra":0,"ab":8,"h":2,"hr":1,"ha":3,"er":0,"hra":0},{"t":"#11","date":"3/1","p":"ありた","o":"すと","st":"大野","res":"W","rs":2,"ra":0,"ab":15,"h":7,"hr":1,"ha":1,"er":0,"hra":0},{"t":"#11","date":"3/1","p":"イルカ","o":"大学生","st":"髙橋","res":"L","rs":1,"ra":4,"ab":13,"h":6,"hr":0,"ha":6,"er":4,"hra":0},{"t":"#11","date":"3/15","p":"胃と腹","o":"ラメおじ","st":"浅尾","res":"L","rs":0,"ra":0,"ab":14,"h":5,"hr":1,"ha":10,"er":0,"hra":0},{"t":"#11","date":"3/21","p":"ざわわ","o":"なるせ","st":"大野","res":"W","rs":4,"ra":1,"ab":16,"h":5,"hr":1,"ha":5,"er":1,"hra":1},{"t":"#11","date":"3/15","p":"ありた","o":"おっちょ","st":"涌井","res":"W","rs":2,"ra":4,"ab":15,"h":5,"hr":0,"ha":7,"er":4,"hra":0},{"t":"#11","date":"3/28","p":"かえでぃー","o":"やるかず","st":"髙橋","res":"L","rs":0,"ra":4,"ab":10,"h":1,"hr":0,"ha":5,"er":4,"hra":1},{"t":"#11","date":"3/27","p":"めめめ","o":"saya","st":"大野","res":"W","rs":4,"ra":1,"ab":12,"h":6,"hr":1,"ha":5,"er":1,"hra":0},{"t":"#11","date":"3/28","p":"ざわわ","o":"天ちゃん","st":"涌井","res":"L","rs":2,"ra":7,"ab":8,"h":3,"hr":1,"ha":9,"er":7,"hra":1},{"t":"#11","date":"2/15","p":"大学生","o":"saya","st":"髙橋","res":"W","rs":1,"ra":0,"ab":8,"h":2,"hr":0,"ha":1,"er":0,"hra":0},{"t":"#11","date":"2/15","p":"すと","o":"天ちゃん","st":"松葉","res":"L","rs":1,"ra":2,"ab":11,"h":3,"hr":1,"ha":4,"er":2,"hra":0},{"t":"#11","date":"2/14","p":"ハマムー","o":"りんな","st":"大野","res":"W","rs":5,"ra":0,"ab":11,"h":6,"hr":2,"ha":0,"er":0,"hra":0},{"t":"#11","date":"3/1","p":"とにぃ","o":"ぶたさん","st":"大野","res":"W","rs":2,"ra":1,"ab":9,"h":4,"hr":1,"ha":4,"er":1,"hra":0},{"t":"#11","date":"2/20","p":"FRIEN","o":"なるせ","st":"髙橋","res":"D","rs":5,"ra":5,"ab":19,"h":7,"hr":1,"ha":7,"er":5,"hra":2},{"t":"#11","date":"2/19","p":"ハマムー","o":"ラメおじ","st":"柳","res":"L","rs":3,"ra":6,"ab":14,"h":8,"hr":0,"ha":8,"er":6,"hra":2},{"t":"#11","date":"3/1","p":"Soranji♪","o":"めめめ","st":"大野","res":"L","rs":0,"ra":1,"ab":12,"h":3,"hr":0,"ha":2,"er":1,"hra":1},{"t":"#11","date":"3/1","p":"すと","o":"ありた","st":"小笠原","res":"L","rs":0,"ra":2,"ab":9,"h":1,"hr":0,"ha":7,"er":2,"hra":1},{"t":"#11","date":"3/1","p":"大学生","o":"イルカ","st":"涌井","res":"W","rs":4,"ra":1,"ab":15,"h":6,"hr":0,"ha":6,"er":1,"hra":0},{"t":"#11","date":"3/17","p":"FRIEN","o":"やるかず","st":"髙橋","res":"L","rs":1,"ra":4,"ab":13,"h":4,"hr":1,"ha":8,"er":4,"hra":1},{"t":"#11","date":"3/12","p":"とにぃ","o":"りんな","st":"浅尾","res":"W","rs":5,"ra":0,"ab":11,"h":5,"hr":1,"ha":1,"er":0,"hra":0},{"t":"#11","date":"3/15","p":"Soranji♪","o":"ドラふぁん","st":"涌井","res":"W","rs":1,"ra":0,"ab":8,"h":2,"hr":1,"ha":3,"er":0,"hra":0},{"t":"#11","date":"3/25","p":"Soranji♪","o":"きのぴー","st":"涌井","res":"W","rs":4,"ra":1,"ab":16,"h":8,"hr":1,"ha":5,"er":1,"hra":0},{"t":"#11","date":"2/21","p":"ティターンズ","o":"胃と腹","st":"柳","res":"W","rs":6,"ra":1,"ab":11,"h":8,"hr":1,"ha":4,"er":1,"hra":1},{"t":"#11","date":"2/12","p":"おっちょ","o":"ありた","st":"涌井","res":"W","rs":4,"ra":0,"ab":16,"h":7,"hr":0,"ha":4,"er":0,"hra":0},{"t":"#11","date":"2/13","p":"なるせ","o":"かえでぃー","st":"ロドリゲス","res":"D","rs":0,"ra":0,"ab":12,"h":2,"hr":0,"ha":0,"er":0,"hra":0},{"t":"#11","date":"3/1","p":"ぶたさん","o":"とにぃ","st":"柳","res":"L","rs":1,"ra":2,"ab":11,"h":4,"hr":0,"ha":4,"er":2,"hra":1},{"t":"#11","date":"2/20","p":"なるせ","o":"FRIEN","st":"ロドリゲス","res":"D","rs":5,"ra":5,"ab":18,"h":7,"hr":2,"ha":7,"er":5,"hra":1},{"t":"#11","date":"2/19","p":"ラメおじ","o":"ハマムー","st":"小笠原","res":"W","rs":6,"ra":3,"ab":17,"h":8,"hr":2,"ha":8,"er":3,"hra":0},{"t":"#11","date":"3/2","p":"ラメおじ","o":"ドラふぁん","st":"小笠原","res":"W","rs":5,"ra":0,"ab":11,"h":7,"hr":1,"ha":3,"er":0,"hra":0},{"t":"#11","date":"3/1","p":"きのぴー","o":"やるかず","st":"松葉","res":"L","rs":0,"ra":2,"ab":12,"h":3,"hr":0,"ha":4,"er":2,"hra":0},{"t":"#11","date":"3/12","p":"ティターンズ","o":"saya","st":"大野","res":"W","rs":3,"ra":0,"ab":11,"h":5,"hr":2,"ha":1,"er":0,"hra":0},{"t":"#11","date":"3/15","p":"ラメおじ","o":"胃と腹","st":"小笠原","res":"W","rs":0,"ra":0,"ab":19,"h":10,"hr":0,"ha":5,"er":0,"hra":1},{"t":"#11","date":"3/21","p":"なるせ","o":"ざわわ","st":"ロドリゲス","res":"L","rs":1,"ra":4,"ab":15,"h":5,"hr":1,"ha":5,"er":4,"hra":1},{"t":"#11","date":"3/15","p":"おっちょ","o":"ありた","st":"鈴木博","res":"L","rs":1,"ra":0,"ab":13,"h":2,"hr":0,"ha":4,"er":0,"hra":0},{"t":"#11","date":"3/25","p":"きのぴー","o":"Soranji♪","st":"-","res":"L","rs":1,"ra":4,"ab":13,"h":5,"hr":0,"ha":8,"er":4,"hra":1},{"t":"#11","date":"2/15","p":"saya","o":"大学生","st":"涌井","res":"L","rs":0,"ra":1,"ab":10,"h":1,"hr":0,"ha":2,"er":1,"hra":0},{"t":"#11","date":"2/15","p":"天ちゃん","o":"すと","st":"小笠原","res":"W","rs":2,"ra":1,"ab":10,"h":4,"hr":0,"ha":3,"er":1,"hra":1},{"t":"#11","date":"2/14","p":"りんな","o":"ハマムー","st":"涌井","res":"L","rs":0,"ra":5,"ab":6,"h":0,"hr":0,"ha":6,"er":5,"hra":2},{"t":"#11","date":"2/19","p":"ドラふぁん","o":"イルカ","st":"ロドリゲス","res":"W","rs":5,"ra":2,"ab":16,"h":7,"hr":2,"ha":5,"er":2,"hra":1},{"t":"#11","date":"2/19","p":"天ちゃん","o":"めめめ","st":"大野","res":"L","rs":0,"ra":18,"ab":14,"h":5,"hr":0,"ha":22,"er":18,"hra":3},{"t":"#11","date":"2/19","p":"やるかず","o":"ざわわ","st":"柳","res":"L","rs":1,"ra":2,"ab":11,"h":5,"hr":0,"ha":4,"er":2,"hra":1},{"t":"#11","date":"3/2","p":"ドラふぁん","o":"ラメおじ","st":"小笠原","res":"L","rs":0,"ra":5,"ab":9,"h":3,"hr":0,"ha":7,"er":5,"hra":1},{"t":"#11","date":"3/1","p":"やるかず","o":"きのぴー","st":"柳","res":"W","rs":2,"ra":0,"ab":9,"h":4,"hr":0,"ha":3,"er":0,"hra":0},{"t":"#11","date":"3/12","p":"saya","o":"ティターンズ","st":"髙橋","res":"L","rs":0,"ra":3,"ab":10,"h":1,"hr":0,"ha":5,"er":3,"hra":2},{"t":"#11","date":"3/17","p":"やるかず","o":"FRIEN","st":"柳","res":"W","rs":4,"ra":1,"ab":16,"h":8,"hr":1,"ha":4,"er":1,"hra":1},{"t":"#11","date":"3/12","p":"りんな","o":"とにぃ","st":"髙橋","res":"L","rs":0,"ra":5,"ab":8,"h":1,"hr":0,"ha":5,"er":5,"hra":1},{"t":"#11","date":"3/15","p":"ドラふぁん","o":"Soranji♪","st":"小笠原","res":"L","rs":0,"ra":1,"ab":11,"h":3,"hr":0,"ha":2,"er":1,"hra":1},{"t":"#11","date":"3/28","p":"やるかず","o":"かえでぃー","st":"柳","res":"W","rs":4,"ra":0,"ab":10,"h":5,"hr":1,"ha":1,"er":0,"hra":0},{"t":"#11","date":"3/27","p":"saya","o":"めめめ","st":"大野","res":"L","rs":1,"ra":4,"ab":13,"h":5,"hr":0,"ha":6,"er":4,"hra":1},{"t":"#11","date":"3/28","p":"天ちゃん","o":"ざわわ","st":"小笠原","res":"W","rs":7,"ra":2,"ab":14,"h":9,"hr":1,"ha":3,"er":2,"hra":1},{"t":"#9","date":"2025/7/12","p":"カリモンテ","o":"大学生","st":"勝野","res":"L","rs":1,"ra":4,"ab":13,"h":4,"hr":0,"ha":4,"er":4,"hra":1},{"t":"#9","date":"2025/7/12","p":"すと","o":"Soranji♪","st":"小笠原","res":"L","rs":0,"ra":2,"ab":10,"h":2,"hr":0,"ha":4,"er":2,"hra":0},{"t":"#9","date":"2025/7/12","p":"ハマムー","o":"なるせ","st":"松葉","res":"L","rs":1,"ra":6,"ab":10,"h":4,"hr":0,"ha":9,"er":6,"hra":1},{"t":"#9","date":"2025/7/19","p":"フェデ","o":"saya","st":"涌井","res":"W","rs":1,"ra":0,"ab":10,"h":4,"hr":0,"ha":2,"er":0,"hra":0},{"t":"#9","date":"2025/7/18","p":"かえでぃー","o":"ボリノスケ","st":"川上","res":"L","rs":0,"ra":3,"ab":9,"h":0,"hr":0,"ha":6,"er":3,"hra":0},{"t":"#9","date":"2025/7/18","p":"きのぴー","o":"球道くん","st":"松葉","res":"W","rs":1,"ra":0,"ab":9,"h":3,"hr":0,"ha":2,"er":0,"hra":0},{"t":"#9","date":"2025/7/23","p":"縁","o":"ぶたさん","st":"松葉","res":"L","rs":0,"ra":1,"ab":9,"h":1,"hr":0,"ha":4,"er":1,"hra":0},{"t":"#9","date":"2025/7/19","p":"カリモンテ","o":"めめめ","st":"大野","res":"L","rs":1,"ra":7,"ab":9,"h":3,"hr":0,"ha":9,"er":7,"hra":1},{"t":"#9","date":"2025/7/24","p":"ハマムー","o":"パリピ","st":"柳","res":"L","rs":1,"ra":7,"ab":8,"h":2,"hr":0,"ha":7,"er":7,"hra":3},{"t":"#9","date":"2025/7/28","p":"きのぴー","o":"大学生","st":"仲地","res":"L","rs":0,"ra":4,"ab":12,"h":3,"hr":0,"ha":8,"er":4,"hra":0},{"t":"#9","date":"2025/7/27","p":"フェデ","o":"おっちょ","st":"小笠原","res":"W","rs":6,"ra":3,"ab":17,"h":6,"hr":1,"ha":5,"er":3,"hra":1},{"t":"#9","date":"2025/7/26","p":"すと","o":"やるかず","st":"松葉","res":"L","rs":4,"ra":5,"ab":16,"h":6,"hr":0,"ha":7,"er":5,"hra":2},{"t":"#9","date":"2025/8/7","p":"ハマムー","o":"saya","st":"松葉","res":"W","rs":1,"ra":0,"ab":11,"h":5,"hr":0,"ha":2,"er":0,"hra":0},{"t":"#9","date":"2025/8/3","p":"かえでぃー","o":"ティターンズ","st":"髙橋","res":"L","rs":0,"ra":5,"ab":3,"h":0,"hr":0,"ha":6,"er":5,"hra":2},{"t":"#9","date":"2025/8/4","p":"カリモンテ","o":"カミステ","st":"柳","res":"W","rs":5,"ra":0,"ab":20,"h":11,"hr":1,"ha":4,"er":0,"hra":0},{"t":"#9","date":"2025/8/12","p":"きのぴー","o":"ぶたさん","st":"仲地","res":"L","rs":0,"ra":1,"ab":10,"h":1,"hr":0,"ha":4,"er":1,"hra":1},{"t":"#9","date":"2025/8/9","p":"縁","o":"胃と腹","st":"松葉","res":"L","rs":0,"ra":6,"ab":3,"h":0,"hr":0,"ha":7,"er":6,"hra":1},{"t":"#9","date":"2025/8/11","p":"フェデ","o":"腹ペコ","st":"髙橋","res":"W","rs":6,"ra":5,"ab":16,"h":4,"hr":1,"ha":4,"er":5,"hra":0},{"t":"#9","date":"2025/9/17","p":"のくたーん","o":"大学生","st":"涌井","res":"W","rs":3,"ra":1,"ab":19,"h":8,"hr":0,"ha":4,"er":1,"hra":1},{"t":"#9","date":"2025/8/14","p":"カリモンテ","o":"Soranji♪","st":"髙橋","res":"W","rs":4,"ra":3,"ab":17,"h":7,"hr":0,"ha":10,"er":3,"hra":0},{"t":"#9","date":"2025/8/13","p":"ハマムー","o":"やるかず","st":"大野","res":"L","rs":5,"ra":7,"ab":16,"h":9,"hr":1,"ha":9,"er":7,"hra":3},{"t":"#9","date":"2025/9/14","p":"のくたーん","o":"ざわわ","st":"小笠原","res":"W","rs":3,"ra":1,"ab":10,"h":6,"hr":0,"ha":5,"er":1,"hra":0},{"t":"#9","date":"2025/8/28","p":"フェデ","o":"カミステ","st":"涌井","res":"W","rs":5,"ra":0,"ab":9,"h":6,"hr":2,"ha":1,"er":0,"hra":0},{"t":"#9","date":"2025/9/3","p":"きのぴー","o":"saya","st":"仲地","res":"L","rs":0,"ra":1,"ab":10,"h":2,"hr":0,"ha":4,"er":1,"hra":1},{"t":"#9","date":"2025/9/14","p":"きのぴー","o":"ぶたさん","st":"松葉","res":"W","rs":2,"ra":1,"ab":10,"h":2,"hr":1,"ha":3,"er":1,"hra":1},{"t":"#9","date":"2025/9/14","p":"のくたーん","o":"nmk","st":"小笠原","res":"W","rs":1,"ra":0,"ab":12,"h":4,"hr":0,"ha":2,"er":0,"hra":0},{"t":"#9","date":"2025/9/15","p":"カリモンテ","o":"めめめ","st":"勝野","res":"L","rs":2,"ra":7,"ab":14,"h":6,"hr":0,"ha":9,"er":7,"hra":1},{"t":"#9","date":"2025/7/14","p":"くーちゃん","o":"とにぃ","st":"涌井","res":"L","rs":1,"ra":7,"ab":7,"h":1,"hr":1,"ha":7,"er":7,"hra":1},{"t":"#9","date":"2025/7/15","p":"nmk","o":"ローリング","st":"ロドリゲス","res":"W","rs":2,"ra":0,"ab":10,"h":5,"hr":0,"ha":3,"er":0,"hra":0},{"t":"#9","date":"2025/7/15","p":"腹ペコ","o":"球道くん","st":"大野","res":"L","rs":1,"ra":5,"ab":11,"h":4,"hr":0,"ha":8,"er":5,"hra":1},{"t":"#9","date":"2025/7/16","p":"パリピ","o":"やるかず","st":"柳","res":"W","rs":4,"ra":2,"ab":10,"h":4,"hr":2,"ha":6,"er":2,"hra":0},{"t":"#9","date":"2025/7/18","p":"ラメおじ","o":"Flora","st":"小笠原","res":"L","rs":1,"ra":3,"ab":14,"h":6,"hr":0,"ha":7,"er":3,"hra":1},{"t":"#9","date":"2025/7/16","p":"胃と腹","o":"おっちょ","st":"福谷","res":"W","rs":3,"ra":0,"ab":10,"h":4,"hr":1,"ha":2,"er":0,"hra":0},{"t":"#9","date":"2025/7/23","p":"ぶたさん","o":"縁","st":"小笠原","res":"W","rs":1,"ra":0,"ab":13,"h":4,"hr":0,"ha":1,"er":0,"hra":0},{"t":"#9","date":"2025/7/19","p":"めめめ","o":"カリモンテ","st":"涌井","res":"W","rs":7,"ra":1,"ab":13,"h":9,"hr":1,"ha":3,"er":1,"hra":0},{"t":"#9","date":"2025/7/24","p":"パリピ","o":"ハマムー","st":"柳","res":"W","rs":7,"ra":1,"ab":12,"h":7,"hr":3,"ha":2,"er":1,"hra":0},{"t":"#9","date":"2025/7/28","p":"nmk","o":"球道くん","st":"柳","res":"L","rs":0,"ra":6,"ab":6,"h":0,"hr":0,"ha":7,"er":6,"hra":1},{"t":"#9","date":"2025/7/27","p":"めめめ","o":"ボリノスケ","st":"ロドリゲス","res":"L","rs":3,"ra":4,"ab":15,"h":7,"hr":0,"ha":7,"er":4,"hra":0},{"t":"#9","date":"2025/7/27","p":"くーちゃん","o":"ざわわ","st":"小笠原","res":"L","rs":0,"ra":1,"ab":13,"h":3,"hr":0,"ha":4,"er":1,"hra":0},{"t":"#9","date":"2025/8/3","p":"胃と腹","o":"大学生","st":"福谷","res":"W","rs":5,"ra":4,"ab":17,"h":8,"hr":3,"ha":5,"er":4,"hra":1},{"t":"#9","date":"2025/8/3","p":"ラメおじ","o":"Flora","st":"小笠原","res":"L","rs":2,"ra":3,"ab":14,"h":7,"hr":0,"ha":7,"er":3,"hra":1},{"t":"#9","date":"2025/7/29","p":"パリピ","o":"なるせ","st":"松葉","res":"W","rs":10,"ra":3,"ab":21,"h":13,"hr":4,"ha":7,"er":3,"hra":0},{"t":"#9","date":"2025/8/12","p":"ぶたさん","o":"きのぴー","st":"ロドリゲス","res":"W","rs":1,"ra":0,"ab":12,"h":4,"hr":1,"ha":1,"er":0,"hra":0},{"t":"#9","date":"2025/8/9","p":"胃と腹","o":"縁","st":"福谷","res":"W","rs":6,"ra":0,"ab":10,"h":7,"hr":1,"ha":0,"er":0,"hra":0},{"t":"#9","date":"2025/8/11","p":"腹ペコ","o":"フェデ","st":"大野","res":"L","rs":5,"ra":6,"ab":16,"h":4,"hr":0,"ha":4,"er":6,"hra":1},{"t":"#9","date":"2025/8/13","p":"胃と腹","o":"とにぃ","st":"福谷","res":"W","rs":6,"ra":0,"ab":10,"h":8,"hr":1,"ha":1,"er":0,"hra":0},{"t":"#9","date":"2025/8/14","p":"パリピ","o":"ざわわ","st":"涌井","res":"W","rs":2,"ra":1,"ab":9,"h":3,"hr":0,"ha":3,"er":1,"hra":0},{"t":"#9","date":"2025/9/2","p":"くーちゃん","o":"ティターンズ","st":"勝野","res":"L","rs":0,"ra":1,"ab":10,"h":2,"hr":0,"ha":2,"er":1,"hra":0},{"t":"#9","date":"2025/8/24","p":"くーちゃん","o":"なるせ","st":"ロドリゲス","res":"L","rs":2,"ra":4,"ab":12,"h":2,"hr":1,"ha":8,"er":4,"hra":0},{"t":"#9","date":"2025/8/31","p":"パリピ","o":"Soranji♪","st":"小笠原","res":"W","rs":4,"ra":3,"ab":17,"h":9,"hr":2,"ha":9,"er":3,"hra":1},{"t":"#9","date":"2025/9/7","p":"腹ペコ","o":"大学生","st":"大野","res":"L","rs":1,"ra":3,"ab":10,"h":1,"hr":0,"ha":3,"er":3,"hra":0},{"t":"#9","date":"2025/9/14","p":"ぶたさん","o":"きのぴー","st":"ロドリゲス","res":"L","rs":1,"ra":2,"ab":11,"h":3,"hr":1,"ha":2,"er":2,"hra":1},{"t":"#9","date":"2025/9/14","p":"nmk","o":"のくたーん","st":"柳","res":"L","rs":0,"ra":1,"ab":11,"h":2,"hr":0,"ha":4,"er":1,"hra":0},{"t":"#9","date":"2025/9/15","p":"めめめ","o":"カリモンテ","st":"涌井","res":"W","rs":6,"ra":1,"ab":16,"h":8,"hr":3,"ha":3,"er":1,"hra":0},{"t":"#9","date":"2025/7/12","p":"大学生","o":"カリモンテ","st":"柳","res":"W","rs":4,"ra":1,"ab":10,"h":4,"hr":1,"ha":4,"er":1,"hra":0},{"t":"#9","date":"2025/7/12","p":"Soranji♪","o":"すと","st":"小笠原","res":"W","rs":2,"ra":0,"ab":8,"h":4,"hr":0,"ha":2,"er":0,"hra":0},{"t":"#9","date":"2025/7/12","p":"なるせ","o":"ハマムー","st":"髙橋","res":"W","rs":6,"ra":1,"ab":13,"h":9,"hr":1,"ha":4,"er":1,"hra":0},{"t":"#9","date":"2025/7/16","p":"やるかず","o":"パリピ","st":"柳","res":"L","rs":2,"ra":4,"ab":14,"h":6,"hr":0,"ha":4,"er":4,"hra":2},{"t":"#9","date":"2025/7/18","p":"Flora","o":"ラメおじ","st":"小笠原","res":"W","rs":3,"ra":1,"ab":14,"h":7,"hr":1,"ha":6,"er":1,"hra":0},{"t":"#9","date":"2025/7/16","p":"おっちょ","o":"胃と腹","st":"福谷","res":"L","rs":0,"ra":3,"ab":10,"h":2,"hr":0,"ha":4,"er":3,"hra":1},{"t":"#9","date":"2025/7/23","p":"天ちゃん","o":"ローリング","st":"小笠原","res":"W","rs":6,"ra":2,"ab":14,"h":9,"hr":1,"ha":4,"er":2,"hra":0},{"t":"#9","date":"2025/7/29","p":"paddle","o":"カミステ","st":"大野","res":"L","rs":1,"ra":4,"ab":11,"h":2,"hr":0,"ha":5,"er":4,"hra":1},{"t":"#9","date":"2025/7/26","p":"Soranji♪","o":"ざわわ","st":"髙橋","res":"L","rs":0,"ra":3,"ab":11,"h":2,"hr":0,"ha":7,"er":3,"hra":0},{"t":"#9","date":"2025/7/28","p":"大学生","o":"きのぴー","st":"小笠原","res":"W","rs":4,"ra":0,"ab":16,"h":8,"hr":0,"ha":3,"er":0,"hra":0},{"t":"#9","date":"2025/7/26","p":"おっちょ","o":"フェデ","st":"福谷","res":"L","rs":3,"ra":6,"ab":16,"h":5,"hr":1,"ha":6,"er":6,"hra":1},{"t":"#9","date":"2025/7/26","p":"やるかず","o":"すと","st":"柳","res":"W","rs":5,"ra":4,"ab":18,"h":7,"hr":2,"ha":6,"er":4,"hra":0},{"t":"#9","date":"2025/8/3","p":"大学生","o":"胃と腹","st":"小笠原","res":"L","rs":4,"ra":5,"ab":14,"h":5,"hr":1,"ha":8,"er":5,"hra":3},{"t":"#9","date":"2025/8/3","p":"Flora","o":"ラメおじ","st":"権藤","res":"W","rs":6,"ra":1,"ab":19,"h":10,"hr":0,"ha":6,"er":1,"hra":0},{"t":"#9","date":"2025/7/29","p":"なるせ","o":"パリピ","st":"浅尾","res":"L","rs":3,"ra":10,"ab":15,"h":7,"hr":0,"ha":13,"er":10,"hra":4},{"t":"#9","date":"2025/8/9","p":"やるかず","o":"ローリング","st":"大野","res":"L","rs":2,"ra":4,"ab":12,"h":3,"hr":1,"ha":7,"er":4,"hra":0},{"t":"#9","date":"2025/8/11","p":"天ちゃん","o":"ボリノスケ","st":"小笠原","res":"L","rs":0,"ra":1,"ab":10,"h":1,"hr":0,"ha":2,"er":1,"hra":1},{"t":"#9","date":"2025/8/11","p":"大学生","o":"とにぃ","st":"柳","res":"W","rs":6,"ra":2,"ab":17,"h":10,"hr":1,"ha":3,"er":2,"hra":2},{"t":"#9","date":"2025/9/17","p":"大学生","o":"のくたーん","st":"髙橋","res":"L","rs":1,"ra":3,"ab":14,"h":4,"hr":1,"ha":8,"er":3,"hra":0},{"t":"#9","date":"2025/8/14","p":"Soranji♪","o":"カリモンテ","st":"小笠原","res":"L","rs":3,"ra":4,"ab":19,"h":10,"hr":0,"ha":7,"er":4,"hra":0},{"t":"#9","date":"2025/8/13","p":"やるかず","o":"ハマムー","st":"柳","res":"W","rs":7,"ra":5,"ab":15,"h":9,"hr":3,"ha":9,"er":5,"hra":1},{"t":"#9","date":"2025/8/24","p":"なるせ","o":"くーちゃん","st":"涌井","res":"W","rs":4,"ra":2,"ab":17,"h":8,"hr":0,"ha":2,"er":2,"hra":1},{"t":"#9","date":"2025/8/31","p":"Soranji♪","o":"パリピ","st":"大野","res":"L","rs":3,"ra":4,"ab":15,"h":9,"hr":1,"ha":9,"er":4,"hra":2},{"t":"#9","date":"2025/9/7","p":"大学生","o":"腹ペコ","st":"髙橋","res":"W","rs":3,"ra":1,"ab":12,"h":3,"hr":0,"ha":1,"er":1,"hra":0},{"t":"#9","date":"2025/9/5","p":"Soranji♪","o":"ざわわ","st":"涌井","res":"L","rs":1,"ra":3,"ab":12,"h":3,"hr":0,"ha":7,"er":3,"hra":0},{"t":"#9","date":"2025/9/6","p":"やるかず","o":"ボリノスケ","st":"涌井","res":"W","rs":2,"ra":1,"ab":13,"h":4,"hr":0,"ha":3,"er":1,"hra":1},{"t":"#9","date":"2025/9/17","p":"なるせ","o":"球道くん","st":"ロドリゲス","res":"W","rs":3,"ra":1,"ab":15,"h":5,"hr":1,"ha":4,"er":1,"hra":0},{"t":"#9","date":"2025/7/14","p":"とにぃ","o":"くーちゃん","st":"大野","res":"W","rs":7,"ra":1,"ab":12,"h":7,"hr":1,"ha":1,"er":1,"hra":1},{"t":"#9","date":"2025/7/15","p":"ローリング","o":"nmk","st":"髙橋","res":"L","rs":0,"ra":2,"ab":11,"h":3,"hr":0,"ha":5,"er":2,"hra":0},{"t":"#9","date":"2025/7/15","p":"球道くん","o":"腹ペコ","st":"柳","res":"W","rs":5,"ra":1,"ab":16,"h":8,"hr":1,"ha":4,"er":1,"hra":0},{"t":"#9","date":"2025/7/19","p":"saya","o":"フェデ","st":"髙橋","res":"L","rs":0,"ra":1,"ab":11,"h":2,"hr":0,"ha":4,"er":1,"hra":0},{"t":"#9","date":"2025/7/17","p":"ボリノスケ","o":"かえでぃー","st":"大野","res":"W","rs":3,"ra":0,"ab":12,"h":6,"hr":0,"ha":0,"er":0,"hra":0},{"t":"#9","date":"2025/7/18","p":"球道くん","o":"きのぴー","st":"ロドリゲス","res":"L","rs":0,"ra":1,"ab":11,"h":2,"hr":0,"ha":3,"er":1,"hra":0},{"t":"#9","date":"2025/7/23","p":"ローリング","o":"天ちゃん","st":"柳","res":"L","rs":2,"ra":6,"ab":13,"h":4,"hr":0,"ha":9,"er":6,"hra":1},{"t":"#9","date":"2025/7/29","p":"カミステ","o":"paddle","st":"小笠原","res":"W","rs":4,"ra":1,"ab":11,"h":5,"hr":1,"ha":2,"er":1,"hra":0},{"t":"#9","date":"2025/7/26","p":"ざわわ","o":"Soranji♪","st":"福谷","res":"W","rs":3,"ra":0,"ab":16,"h":7,"hr":0,"ha":2,"er":0,"hra":0},{"t":"#9","date":"2025/7/28","p":"球道くん","o":"nmk","st":"大野","res":"W","rs":6,"ra":0,"ab":12,"h":7,"hr":1,"ha":0,"er":0,"hra":0},{"t":"#9","date":"2025/7/27","p":"ボリノスケ","o":"めめめ","st":"小笠原","res":"W","rs":4,"ra":3,"ab":14,"h":7,"hr":0,"ha":7,"er":3,"hra":0},{"t":"#9","date":"2025/7/27","p":"ざわわ","o":"くーちゃん","st":"野口","res":"W","rs":1,"ra":0,"ab":14,"h":4,"hr":0,"ha":3,"er":0,"hra":0},{"t":"#9","date":"2025/8/7","p":"saya","o":"ハマムー","st":"髙橋","res":"L","rs":0,"ra":1,"ab":11,"h":2,"hr":0,"ha":5,"er":1,"hra":0},{"t":"#9","date":"2025/8/3","p":"ティターンズ","o":"かえでぃー","st":"柳","res":"W","rs":5,"ra":0,"ab":9,"h":6,"hr":2,"ha":0,"er":0,"hra":0},{"t":"#9","date":"2025/8/4","p":"カミステ","o":"カリモンテ","st":"小笠原","res":"L","rs":0,"ra":5,"ab":12,"h":4,"hr":0,"ha":11,"er":5,"hra":1},{"t":"#9","date":"2025/8/9","p":"ローリング","o":"やるかず","st":"涌井","res":"W","rs":4,"ra":2,"ab":13,"h":7,"hr":0,"ha":3,"er":2,"hra":1},{"t":"#9","date":"2025/8/11","p":"ボリノスケ","o":"天ちゃん","st":"大野","res":"W","rs":1,"ra":0,"ab":10,"h":2,"hr":1,"ha":1,"er":0,"hra":0},{"t":"#9","date":"2025/8/11","p":"とにぃ","o":"大学生","st":"小笠原","res":"L","rs":2,"ra":6,"ab":12,"h":3,"hr":2,"ha":10,"er":6,"hra":1},{"t":"#9","date":"2025/8/13","p":"とにぃ","o":"胃と腹","st":"吉見","res":"L","rs":0,"ra":6,"ab":4,"h":1,"hr":0,"ha":8,"er":6,"hra":1},{"t":"#9","date":"2025/8/14","p":"ざわわ","o":"パリピ","st":"福谷","res":"L","rs":1,"ra":2,"ab":11,"h":3,"hr":0,"ha":3,"er":2,"hra":0},{"t":"#9","date":"2025/9/2","p":"ティターンズ","o":"くーちゃん","st":"柳","res":"W","rs":1,"ra":0,"ab":9,"h":2,"hr":0,"ha":2,"er":0,"hra":0},{"t":"#9","date":"2025/9/14","p":"ざわわ","o":"のくたーん","st":"涌井","res":"L","rs":1,"ra":3,"ab":14,"h":5,"hr":0,"ha":6,"er":3,"hra":0},{"t":"#9","date":"2025/8/28","p":"カミステ","o":"フェデ","st":"大野","res":"L","rs":0,"ra":5,"ab":4,"h":1,"hr":0,"ha":6,"er":5,"hra":2},{"t":"#9","date":"2025/9/3","p":"saya","o":"きのぴー","st":"髙橋","res":"W","rs":1,"ra":0,"ab":12,"h":4,"hr":1,"ha":2,"er":0,"hra":0},{"t":"#9","date":"2025/9/5","p":"ざわわ","o":"Soranji♪","st":"大野","res":"W","rs":3,"ra":0,"ab":14,"h":5,"hr":1,"ha":2,"er":0,"hra":0},{"t":"#9","date":"2025/9/6","p":"ボリノスケ","o":"やるかず","st":"髙橋","res":"L","rs":1,"ra":2,"ab":11,"h":3,"hr":1,"ha":4,"er":2,"hra":0},{"t":"#9","date":"2025/9/17","p":"球道くん","o":"なるせ","st":"小笠原","res":"L","rs":1,"ra":3,"ab":12,"h":4,"hr":0,"ha":5,"er":3,"hra":1},{"t":"#7","date":"2025/1/23","p":"ぶたさん","o":"パリピ","st":"髙橋","res":"L","rs":2,"ra":4,"ab":15,"h":6,"hr":0,"ha":5,"er":4,"hra":3},{"t":"#7","date":"2025/1/25","p":"球道くん","o":"大学生","st":"柳","res":"W","rs":4,"ra":1,"ab":17,"h":8,"hr":1,"ha":5,"er":1,"hra":0},{"t":"#7","date":"2025/1/26","p":"Flora","o":"とにぃ","st":"小笠原","res":"W","rs":12,"ra":5,"ab":25,"h":17,"hr":4,"ha":11,"er":5,"hra":1},{"t":"#7","date":"2025/1/25","p":"ざわわ","o":"おっちょ","st":"松葉","res":"W","rs":4,"ra":3,"ab":12,"h":6,"hr":0,"ha":5,"er":1,"hra":0},{"t":"#7","date":"2025/1/26","p":"カミステ","o":"かみ","st":"ロドリゲス","res":"W","rs":2,"ra":1,"ab":10,"h":4,"hr":0,"ha":4,"er":1,"hra":0},{"t":"#7","date":"2025/2/2","p":"Flora","o":"くーちゃん","st":"髙橋","res":"W","rs":2,"ra":1,"ab":10,"h":5,"hr":0,"ha":4,"er":1,"hra":0},{"t":"#7","date":"2025/2/2","p":"カミステ","o":"イルカ","st":"松坂","res":"W","rs":2,"ra":3,"ab":14,"h":8,"hr":2,"ha":7,"er":3,"hra":1},{"t":"#7","date":"2025/2/3","p":"ざわわ","o":"ハマムー","st":"野口","res":"L","rs":2,"ra":3,"ab":15,"h":6,"hr":0,"ha":6,"er":3,"hra":1},{"t":"#7","date":"2025/2/3","p":"球道くん","o":"なるせ","st":"小笠原","res":"L","rs":1,"ra":2,"ab":14,"h":6,"hr":0,"ha":5,"er":2,"hra":1},{"t":"#7","date":"2025/2/2","p":"木下","o":"saya","st":"松葉","res":"W","rs":1,"ra":0,"ab":10,"h":4,"hr":0,"ha":3,"er":0,"hra":0},{"t":"#7","date":"2025/2/10","p":"Flora","o":"やるかず","st":"松葉","res":"L","rs":5,"ra":6,"ab":19,"h":9,"hr":0,"ha":9,"er":5,"hra":1},{"t":"#7","date":"2025/2/10","p":"木下","o":"ゆううた","st":"仲地","res":"W","rs":1,"ra":0,"ab":9,"h":3,"hr":0,"ha":2,"er":0,"hra":0},{"t":"#7","date":"2025/2/17","p":"球道くん","o":"ティターンズ","st":"髙橋","res":"W","rs":5,"ra":0,"ab":14,"h":6,"hr":2,"ha":0,"er":0,"hra":0},{"t":"#7","date":"2025/2/9","p":"ぶたさん","o":"paddle","st":"小笠原","res":"L","rs":5,"ra":7,"ab":22,"h":7,"hr":0,"ha":8,"er":5,"hra":1},{"t":"#7","date":"2025/2/9","p":"カミステ","o":"胃と腹","st":"大野","res":"L","rs":2,"ra":4,"ab":12,"h":4,"hr":1,"ha":6,"er":4,"hra":3},{"t":"#7","date":"2025/2/18","p":"ざわわ","o":"とにぃ","st":"野口","res":"W","rs":2,"ra":0,"ab":13,"h":4,"hr":1,"ha":2,"er":0,"hra":0},{"t":"#7","date":"2025/2/19","p":"木下","o":"大学生","st":"仲地","res":"L","rs":0,"ra":2,"ab":10,"h":1,"hr":0,"ha":4,"er":2,"hra":0},{"t":"#7","date":"2025/3/3","p":"Flora","o":"かみ","st":"権藤","res":"W","rs":5,"ra":2,"ab":15,"h":9,"hr":1,"ha":5,"er":2,"hra":0},{"t":"#7","date":"2025/2/27","p":"球道くん","o":"おっちょ","st":"小笠原","res":"W","rs":5,"ra":3,"ab":14,"h":3,"hr":1,"ha":3,"er":0,"hra":0},{"t":"#7","date":"2025/2/18","p":"カミステ","o":"あきみち","st":"-","res":"L","rs":2,"ra":0,"ab":8,"h":2,"hr":0,"ha":7,"er":7,"hra":7},{"t":"#7","date":"2025/3/13","p":"ぶたさん","o":"saya","st":"小笠原","res":"L","rs":0,"ra":1,"ab":14,"h":2,"hr":0,"ha":1,"er":1,"hra":0},{"t":"#7","date":"2025/3/16","p":"Flora","o":"くーちゃん","st":"髙橋","res":"W","rs":5,"ra":1,"ab":11,"h":6,"hr":1,"ha":2,"er":1,"hra":0},{"t":"#7","date":"2025/3/12","p":"ざわわ","o":"イルカ","st":"野口","res":"W","rs":3,"ra":0,"ab":12,"h":6,"hr":0,"ha":2,"er":0,"hra":0},{"t":"#7","date":"2025/3/11","p":"カミステ","o":"ラメおじ","st":"大野","res":"L","rs":1,"ra":8,"ab":7,"h":2,"hr":0,"ha":11,"er":8,"hra":1},{"t":"#7","date":"2025/3/18","p":"球道くん","o":"伊10","st":"小笠原","res":"W","rs":5,"ra":4,"ab":17,"h":9,"hr":0,"ha":6,"er":4,"hra":2},{"t":"#7","date":"2025/3/22","p":"Flora","o":"胃と腹","st":"権藤","res":"L","rs":4,"ra":5,"ab":17,"h":9,"hr":0,"ha":7,"er":5,"hra":3},{"t":"#7","date":"2025/3/22","p":"木下","o":"ティターンズ","st":"-","res":"L","rs":0,"ra":5,"ab":9,"h":0,"hr":0,"ha":5,"er":5,"hra":0},{"t":"#7","date":"2025/3/21","p":"球道くん","o":"カリモンテ","st":"柳","res":"W","rs":6,"ra":3,"ab":16,"h":7,"hr":2,"ha":5,"er":3,"hra":0},{"t":"#7","date":"2025/3/20","p":"ざわわ","o":"ゆううた","st":"野口","res":"W","rs":4,"ra":0,"ab":14,"h":5,"hr":1,"ha":1,"er":0,"hra":0},{"t":"#7","date":"2025/3/19","p":"カミステ","o":"やるかず","st":"権藤","res":"L","rs":1,"ra":2,"ab":14,"h":1,"hr":0,"ha":3,"er":0,"hra":0},{"t":"#7","date":"2025/1/24","p":"パリピ","o":"ぶたさん","st":"柳","res":"W","rs":4,"ra":2,"ab":10,"h":5,"hr":3,"ha":6,"er":2,"hra":0},{"t":"#7","date":"2025/1/25","p":"大学生","o":"球道くん","st":"勝野","res":"L","rs":1,"ra":4,"ab":13,"h":5,"hr":0,"ha":8,"er":4,"hra":1},{"t":"#7","date":"2025/1/26","p":"とにぃ","o":"Flora","st":"吉見","res":"L","rs":5,"ra":12,"ab":19,"h":11,"hr":1,"ha":17,"er":12,"hra":4},{"t":"#7","date":"2025/1/25","p":"おっちょ","o":"ざわわ","st":"ロドリゲス","res":"L","rs":3,"ra":4,"ab":15,"h":5,"hr":0,"ha":6,"er":4,"hra":0},{"t":"#7","date":"2025/1/26","p":"かみ","o":"カミステ","st":"髙橋","res":"L","rs":1,"ra":2,"ab":13,"h":4,"hr":0,"ha":4,"er":2,"hra":0},{"t":"#7","date":"2025/2/2","p":"とにぃ","o":"カリモンテ","st":"大野","res":"W","rs":2,"ra":0,"ab":14,"h":5,"hr":0,"ha":2,"er":0,"hra":0},{"t":"#7","date":"2025/2/2","p":"のくたーん","o":"ティターンズ","st":"小笠原","res":"W","rs":6,"ra":3,"ab":17,"h":7,"hr":2,"ha":5,"er":2,"hra":1},{"t":"#7","date":"2025/2/1","p":"かみ","o":"やるかず","st":"松葉","res":"L","rs":0,"ra":2,"ab":11,"h":3,"hr":0,"ha":6,"er":2,"hra":1},{"t":"#7","date":"2025/2/2","p":"あきみち","o":"ゆううた","st":"柳","res":"W","rs":5,"ra":0,"ab":9,"h":5,"hr":2,"ha":2,"er":0,"hra":0},{"t":"#7","date":"2025/2/2","p":"パリピ","o":"胃と腹","st":"髙橋","res":"L","rs":4,"ra":5,"ab":15,"h":3,"hr":0,"ha":5,"er":3,"hra":2},{"t":"#7","date":"2025/2/8","p":"とにぃ","o":"伊10","st":"吉見","res":"W","rs":5,"ra":1,"ab":17,"h":6,"hr":0,"ha":3,"er":1,"hra":0},{"t":"#7","date":"2025/2/8","p":"あきみち","o":"イルカ","st":"大野","res":"W","rs":5,"ra":0,"ab":8,"h":7,"hr":1,"ha":1,"er":0,"hra":0},{"t":"#7","date":"2025/2/9","p":"大学生","o":"ハマムー","st":"柳","res":"W","rs":3,"ra":2,"ab":13,"h":5,"hr":2,"ha":5,"er":2,"hra":1},{"t":"#7","date":"2025/2/8","p":"パリピ","o":"ラメおじ","st":"松葉","res":"L","rs":0,"ra":5,"ab":6,"h":1,"hr":0,"ha":7,"er":5,"hra":0},{"t":"#7","date":"2025/2/12","p":"のくたーん","o":"なるせ","st":"小笠原","res":"L","rs":1,"ra":2,"ab":17,"h":5,"hr":0,"ha":3,"er":2,"hra":0},{"t":"#7","date":"2025/2/18","p":"とにぃ","o":"ざわわ","st":"山本昌","res":"L","rs":0,"ra":2,"ab":10,"h":2,"hr":0,"ha":4,"er":2,"hra":1},{"t":"#7","date":"2025/2/19","p":"大学生","o":"木下","st":"柳","res":"W","rs":2,"ra":0,"ab":10,"h":4,"hr":0,"ha":1,"er":0,"hra":0},{"t":"#7","date":"2025/3/3","p":"かみ","o":"Flora","st":"松葉","res":"L","rs":2,"ra":5,"ab":14,"h":5,"hr":0,"ha":9,"er":5,"hra":1},{"t":"#7","date":"2025/2/27","p":"おっちょ","o":"球道くん","st":"鈴木","res":"L","rs":3,"ra":5,"ab":16,"h":3,"hr":0,"ha":3,"er":1,"hra":1},{"t":"#7","date":"2025/2/18","p":"あきみち","o":"カミステ","st":"大野","res":"W","rs":7,"ra":2,"ab":12,"h":7,"hr":1,"ha":2,"er":2,"hra":0},{"t":"#7","date":"2025/3/16","p":"のくたーん","o":"カリモンテ","st":"大野","res":"W","rs":4,"ra":3,"ab":13,"h":7,"hr":1,"ha":7,"er":3,"hra":1},{"t":"#7","date":"2025/3/5","p":"大学生","o":"胃と腹","st":"柳","res":"L","rs":0,"ra":3,"ab":10,"h":2,"hr":0,"ha":6,"er":3,"hra":0},{"t":"#7","date":"2025/3/14","p":"おっちょ","o":"やるかず","st":"ロドリゲス","res":"L","rs":0,"ra":5,"ab":10,"h":2,"hr":0,"ha":9,"er":5,"hra":0},{"t":"#7","date":"2025/3/16","p":"パリピ","o":"ボリノスケ","st":"小笠原","res":"W","rs":8,"ra":4,"ab":22,"h":13,"hr":1,"ha":7,"er":4,"hra":3},{"t":"#7","date":"2025/3/6","p":"とにぃ","o":"ティターンズ","st":"吉見","res":"L","rs":1,"ra":6,"ab":12,"h":5,"hr":0,"ha":8,"er":6,"hra":2},{"t":"#7","date":"2025/3/24","p":"大学生","o":"イルカ","st":"小笠原","res":"W","rs":9,"ra":2,"ab":13,"h":9,"hr":3,"ha":4,"er":2,"hra":0},{"t":"#7","date":"2025/3/23","p":"のくたーん","o":"ハマムー","st":"小笠原","res":"L","rs":0,"ra":5,"ab":3,"h":0,"hr":0,"ha":5,"er":5,"hra":1},{"t":"#7","date":"2025/3/20","p":"とにぃ","o":"ラメおじ","st":"吉見","res":"L","rs":3,"ra":8,"ab":10,"h":4,"hr":0,"ha":12,"er":8,"hra":2},{"t":"#7","date":"2025/3/20","p":"おっちょ","o":"なるせ","st":"鈴木","res":"L","rs":0,"ra":4,"ab":9,"h":0,"hr":0,"ha":5,"er":4,"hra":0},{"t":"#7","date":"2025/3/21","p":"パリピ","o":"saya","st":"今中","res":"W","rs":1,"ra":0,"ab":10,"h":5,"hr":1,"ha":1,"er":1,"hra":0},{"t":"#7","date":"2025/1/24","p":"胃と腹","o":"くーちゃん","st":"松葉","res":"L","rs":3,"ra":4,"ab":12,"h":5,"hr":1,"ha":7,"er":4,"hra":0},{"t":"#7","date":"2025/1/26","p":"カリモンテ","o":"saya","st":"大野","res":"W","rs":7,"ra":0,"ab":14,"h":8,"hr":2,"ha":1,"er":0,"hra":0},{"t":"#7","date":"2025/1/27","p":"ボリノスケ","o":"ハマムー","st":"小笠原","res":"L","rs":1,"ra":7,"ab":10,"h":4,"hr":0,"ha":7,"er":7,"hra":4},{"t":"#7","date":"2025/1/27","p":"やるかず","o":"伊10","st":"柳","res":"W","rs":9,"ra":0,"ab":18,"h":12,"hr":2,"ha":4,"er":0,"hra":0},{"t":"#7","date":"2025/1/29","p":"paddle","o":"ラメおじ","st":"ロドリゲス","res":"W","rs":4,"ra":3,"ab":13,"h":4,"hr":1,"ha":6,"er":3,"hra":2},{"t":"#7","date":"2025/2/2","p":"カリモンテ","o":"とにぃ","st":"小笠原","res":"L","rs":0,"ra":2,"ab":11,"h":2,"hr":0,"ha":5,"er":2,"hra":0},{"t":"#7","date":"2025/2/2","p":"ティターンズ","o":"のくたーん","st":"勝野","res":"L","rs":3,"ra":6,"ab":15,"h":5,"hr":1,"ha":7,"er":4,"hra":2},{"t":"#7","date":"2025/2/1","p":"やるかず","o":"かみ","st":"柳","res":"W","rs":2,"ra":0,"ab":14,"h":6,"hr":1,"ha":3,"er":0,"hra":0},{"t":"#7","date":"2025/2/2","p":"ゆううた","o":"あきみち","st":"吉見","res":"L","rs":0,"ra":5,"ab":8,"h":2,"hr":0,"ha":5,"er":5,"hra":2},{"t":"#7","date":"2025/2/2","p":"胃と腹","o":"パリピ","st":"涌井","res":"W","rs":5,"ra":4,"ab":13,"h":5,"hr":2,"ha":3,"er":3,"hra":0},{"t":"#7","date":"2025/2/10","p":"やるかず","o":"Flora","st":"柳","res":"W","rs":6,"ra":5,"ab":18,"h":9,"hr":1,"ha":9,"er":5,"hra":0},{"t":"#7","date":"2025/2/10","p":"ゆううた","o":"木下","st":"吉見","res":"L","rs":0,"ra":1,"ab":12,"h":2,"hr":0,"ha":3,"er":1,"hra":0},{"t":"#7","date":"2025/2/17","p":"ティターンズ","o":"球道くん","st":"涌井","res":"L","rs":0,"ra":5,"ab":9,"h":0,"hr":0,"ha":6,"er":5,"hra":2},{"t":"#7","date":"2025/2/9","p":"paddle","o":"ぶたさん","st":"橋本","res":"W","rs":7,"ra":5,"ab":21,"h":8,"hr":1,"ha":7,"er":5,"hra":0},{"t":"#7","date":"2025/2/9","p":"胃と腹","o":"カミステ","st":"梅野","res":"W","rs":4,"ra":2,"ab":12,"h":6,"hr":3,"ha":4,"er":2,"hra":1},{"t":"#7","date":"2025/3/12","p":"やるかず","o":"ラメおじ","st":"-","res":"L","rs":0,"ra":5,"ab":4,"h":1,"hr":0,"ha":7,"er":5,"hra":1},{"t":"#7","date":"2025/2/18","p":"カリモンテ","o":"くーちゃん","st":"メヒア","res":"W","rs":2,"ra":0,"ab":13,"h":4,"hr":1,"ha":2,"er":0,"hra":0},{"t":"#7","date":"2025/2/18","p":"胃と腹","o":"イルカ","st":"勝野","res":"W","rs":5,"ra":0,"ab":10,"h":6,"hr":1,"ha":1,"er":0,"hra":0},{"t":"#7","date":"2025/2/19","p":"ボリノスケ","o":"なるせ","st":"小笠原","res":"L","rs":2,"ra":6,"ab":14,"h":5,"hr":0,"ha":7,"er":6,"hra":2},{"t":"#7","date":"2025/2/21","p":"やるかず","o":"ハマムー","st":"柳","res":"L","rs":1,"ra":3,"ab":12,"h":5,"hr":0,"ha":5,"er":3,"hra":2},{"t":"#7","date":"2025/3/16","p":"カリモンテ","o":"のくたーん","st":"メヒア","res":"L","rs":3,"ra":4,"ab":15,"h":7,"hr":1,"ha":7,"er":4,"hra":1},{"t":"#7","date":"2025/3/5","p":"胃と腹","o":"大学生","st":"勝野","res":"W","rs":3,"ra":0,"ab":12,"h":6,"hr":0,"ha":2,"er":0,"hra":0},{"t":"#7","date":"2025/3/14","p":"やるかず","o":"おっちょ","st":"-","res":"W","rs":5,"ra":0,"ab":17,"h":9,"hr":0,"ha":2,"er":0,"hra":0},{"t":"#7","date":"2025/3/16","p":"ボリノスケ","o":"パリピ","st":"小笠原","res":"L","rs":4,"ra":8,"ab":15,"h":7,"hr":3,"ha":13,"er":8,"hra":1},{"t":"#7","date":"2025/3/6","p":"ティターンズ","o":"とにぃ","st":"涌井","res":"W","rs":6,"ra":1,"ab":17,"h":8,"hr":2,"ha":5,"er":1,"hra":0},{"t":"#7","date":"2025/3/22","p":"胃と腹","o":"Flora","st":"涌井","res":"W","rs":5,"ra":4,"ab":16,"h":7,"hr":3,"ha":9,"er":4,"hra":0},{"t":"#7","date":"2025/3/22","p":"ティターンズ","o":"木下","st":"-","res":"W","rs":5,"ra":0,"ab":14,"h":5,"hr":0,"ha":0,"er":0,"hra":0},{"t":"#7","date":"2025/3/21","p":"カリモンテ","o":"球道くん","st":"髙橋","res":"L","rs":3,"ra":6,"ab":16,"h":5,"hr":0,"ha":7,"er":4,"hra":2},{"t":"#7","date":"2025/3/20","p":"ゆううた","o":"ざわわ","st":"小笠原","res":"L","rs":0,"ra":4,"ab":10,"h":1,"hr":0,"ha":5,"er":4,"hra":1},{"t":"#7","date":"2025/3/19","p":"やるかず","o":"カミステ","st":"勝野","res":"W","rs":2,"ra":1,"ab":16,"h":3,"hr":0,"ha":1,"er":1,"hra":0},{"t":"#7","date":"2025/1/24","p":"くーちゃん","o":"胃と腹","st":"涌井","res":"W","rs":4,"ra":3,"ab":11,"h":7,"hr":0,"ha":5,"er":3,"hra":1},{"t":"#7","date":"2025/1/26","p":"saya","o":"カリモンテ","st":"小笠原","res":"L","rs":0,"ra":7,"ab":7,"h":1,"hr":0,"ha":8,"er":7,"hra":2},{"t":"#7","date":"2025/1/27","p":"ハマムー","o":"ボリノスケ","st":"松葉","res":"W","rs":7,"ra":1,"ab":12,"h":7,"hr":4,"ha":4,"er":1,"hra":0},{"t":"#7","date":"2025/1/27","p":"伊10","o":"やるかず","st":"福谷","res":"L","rs":0,"ra":9,"ab":8,"h":4,"hr":0,"ha":12,"er":9,"hra":2},{"t":"#7","date":"2025/1/29","p":"ラメおじ","o":"paddle","st":"小笠原","res":"L","rs":3,"ra":4,"ab":15,"h":6,"hr":2,"ha":4,"er":4,"hra":1},{"t":"#7","date":"2025/2/2","p":"くーちゃん","o":"Flora","st":"涌井","res":"L","rs":1,"ra":2,"ab":13,"h":4,"hr":0,"ha":5,"er":2,"hra":0},{"t":"#7","date":"2025/2/2","p":"イルカ","o":"カミステ","st":"小笠原","res":"L","rs":3,"ra":5,"ab":15,"h":7,"hr":1,"ha":8,"er":5,"hra":2},{"t":"#7","date":"2025/2/3","p":"ハマムー","o":"ざわわ","st":"松葉","res":"W","rs":3,"ra":2,"ab":14,"h":6,"hr":1,"ha":6,"er":2,"hra":0},{"t":"#7","date":"2025/2/3","p":"なるせ","o":"球道くん","st":"髙橋","res":"W","rs":2,"ra":1,"ab":14,"h":5,"hr":1,"ha":6,"er":1,"hra":0},{"t":"#7","date":"2025/2/2","p":"saya","o":"木下","st":"大野","res":"L","rs":0,"ra":1,"ab":12,"h":3,"hr":0,"ha":4,"er":1,"hra":0},{"t":"#7","date":"2025/2/8","p":"伊10","o":"とにぃ","st":"小笠原","res":"L","rs":1,"ra":5,"ab":14,"h":3,"hr":0,"ha":6,"er":3,"hra":0},{"t":"#7","date":"2025/2/8","p":"イルカ","o":"あきみち","st":"勝野","res":"L","rs":0,"ra":5,"ab":4,"h":1,"hr":0,"ha":7,"er":5,"hra":1},{"t":"#7","date":"2025/2/9","p":"ハマムー","o":"大学生","st":"松葉","res":"L","rs":2,"ra":3,"ab":14,"h":5,"hr":1,"ha":5,"er":3,"hra":2},{"t":"#7","date":"2025/2/8","p":"ラメおじ","o":"パリピ","st":"大野","res":"W","rs":5,"ra":0,"ab":13,"h":7,"hr":0,"ha":1,"er":0,"hra":0},{"t":"#7","date":"2025/2/12","p":"なるせ","o":"のくたーん","st":"髙橋","res":"W","rs":2,"ra":1,"ab":14,"h":3,"hr":0,"ha":5,"er":1,"hra":0},{"t":"#7","date":"2025/3/12","p":"ラメおじ","o":"やるかず","st":"小笠原","res":"W","rs":5,"ra":0,"ab":8,"h":7,"hr":1,"ha":1,"er":0,"hra":0},{"t":"#7","date":"2025/2/18","p":"くーちゃん","o":"カリモンテ","st":"柳","res":"L","rs":0,"ra":2,"ab":11,"h":2,"hr":0,"ha":4,"er":2,"hra":1},{"t":"#7","date":"2025/2/18","p":"イルカ","o":"胃と腹","st":"涌井","res":"L","rs":0,"ra":5,"ab":7,"h":1,"hr":0,"ha":6,"er":5,"hra":1},{"t":"#7","date":"2025/2/19","p":"なるせ","o":"ボリノスケ","st":"髙橋","res":"W","rs":6,"ra":2,"ab":13,"h":7,"hr":2,"ha":5,"er":2,"hra":0},{"t":"#7","date":"2025/2/21","p":"ハマムー","o":"やるかず","st":"松葉","res":"W","rs":3,"ra":1,"ab":10,"h":5,"hr":2,"ha":5,"er":1,"hra":0}]};
+
+  const memStore = {};
+  const safeGet = (k) => { try { return localStorage.getItem(k); } catch (_) { return memStore[k] || null; } };
+  const safeSet = (k, v) => { memStore[k] = v; try { localStorage.setItem(k, v); } catch (_) {} };
+
+  const fmt = (v, d = 3) => (v === null || v === undefined || Number.isNaN(Number(v))) ? '-' : Number(v).toFixed(d);
+  const fmtAvg = (v) => (v === null || v === undefined || Number.isNaN(Number(v))) ? '-' : ('.' + String(Math.round(Number(v) * 1000)).padStart(3, '0'));
+  const fmtSgn = (v, d = 3) => (v === null || v === undefined || Number.isNaN(Number(v))) ? '-' : ((Number(v) >= 0 ? '+' : '') + Number(v).toFixed(d));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+  function crownSvg() {
+    return '<svg width="24" height="16" viewBox="0 0 26 18" fill="none" aria-hidden="true">' +
+      '<path d="M2 16L4 5L9.5 10L13 2L16.5 10L22 5L24 16H2Z" fill="#D4AF37" stroke="#FDE047" stroke-width="1"/></svg>';
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function getTier(s) {
+    if (s.g < 2) return 'C';
+    if (s.wp >= 0.60) return 'S';
+    if (s.wp >= 0.50) return 'A';
+    if (s.wp >= 0.40) return 'B';
+    return 'C';
+  }
+
+  function switchTab(t) {
+    document.querySelectorAll('button[data-tab]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-tab') === t);
+    });
+    document.querySelectorAll('.tab-pane').forEach((p) => {
+      p.classList.toggle('active', p.id === 'tab-' + t);
+    });
+    const drawer = document.getElementById('mobileDrawer');
+    if (drawer) {
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+    safeSet('hs_tab', t);
+    try { window.scrollTo(0, 0); } catch (_) {}
+  }
+
+  // Initial KPI counts
+  document.getElementById('kpiMembers').textContent = DATA.meta.members_total;
+  document.getElementById('kpiLogs').textContent = DATA.game_logs.length;
+  document.getElementById('kpiCareer').textContent = DATA.career_analytics.length;
+
+  // Podiums (#2 left, #1 center, #3 right)
+  function renderPodium(elId, items, valFn, metaFn) {
+    const el = document.getElementById(elId);
+    if (!el || !items || items.length < 3) return;
+    const order = [{ i: 1, r: 2 }, { i: 0, r: 1 }, { i: 2, r: 3 }];
+    el.innerHTML = order.map((o) => {
+      const p = items[o.i];
+      return '<div class="pod r' + o.r + '" data-open-player="' + esc(p.name) + '">' +
+        (o.r === 1 ? crownSvg() : '') +
+        '<div class="pod-badge">#' + o.r + '</div>' +
+        '<div class="pod-name">' + esc(p.name) + '</div>' +
+        '<div class="pod-val num">' + valFn(p) + '</div>' +
+        '<div class="pod-meta">' + metaFn(p) + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  const hpiAll = DATA.career_analytics.filter((c) => c.hpi !== null).sort((a, b) => b.hpi - a.hpi);
+  const hpiMin6 = hpiAll.filter((c) => c.g >= 6);
+  renderPodium('homeHpiPodium', hpiMin6, (p) => fmtSgn(p.hpi, 3), (p) => p.g + 'G • OPS ' + fmt(p.ops, 3) + '<br>ERA ' + fmt(p.era, 2));
+  renderPodium('homeHpiAllPodium', hpiAll, (p) => fmtSgn(p.hpi, 3), (p) => p.g + 'G • OPS ' + fmt(p.ops, 3) + '<br>ERA ' + fmt(p.era, 2));
+
+  // Standings
+  let curScrim = '11';
+  let scrimView = (window.innerWidth < 700) ? 'card' : 'table';
+
+  function standingsHtml(rows, mode) {
+    if (mode === 'card') {
+      return '<div class="m-cards">' + rows.map((t) =>
+        '<div class="m-card">' +
+          '<div class="m-card-top"><b>#' + t.rank + ' ' + esc(t.name) + '</b><span class="badge">' + t.w + '-' + t.l + '-' + t.d + '</span></div>' +
+          '<div class="m-card-grid">' +
+            '<div>WIN%<b class="num">' + fmtAvg(t.wp) + '</b></div>' +
+            '<div>BA<b class="num">' + (t.ba !== null ? fmtAvg(t.ba) : '-') + '</b></div>' +
+            '<div>ERA<b class="num">' + (t.era !== null ? fmt(t.era, 2) : '-') + '</b></div>' +
+            '<div>R/RA<b class="num">' + ((t.rs !== null && t.ra !== null) ? (t.rs + '/' + t.ra) : '-') + '</b></div>' +
+            '<div>HR<b class="num">' + (t.hr !== null ? t.hr : '-') + '</b></div>' +
+            '<div>SDPG<b class="num">' + (t.sdpg !== null ? fmtSgn(t.sdpg, 3) : '-') + '</b></div>' +
+          '</div>' +
+        '</div>'
+      ).join('') + '</div>';
+    }
+    return '<div class="tbl-wrap"><table><thead><tr>' +
+      '<th>#</th><th>TEAM</th><th class="right">G</th><th class="right">W</th><th class="right">L</th>' +
+      '<th class="right">D</th><th class="right">WIN%</th><th class="right">BA</th><th class="right">ERA</th>' +
+      '<th class="right">R/RA</th><th class="right">HR</th><th class="right">SDPG</th><th class="right">PEXP</th>' +
+      '</tr></thead><tbody>' +
+      rows.map((t) => '<tr>' +
+        '<td class="num"><b>' + t.rank + '</b></td>' +
+        '<td><b>' + esc(t.name) + '</b></td>' +
+        '<td class="right num">' + t.g + '</td>' +
+        '<td class="right num">' + t.w + '</td>' +
+        '<td class="right num">' + t.l + '</td>' +
+        '<td class="right num">' + t.d + '</td>' +
+        '<td class="right num">' + fmtAvg(t.wp) + '</td>' +
+        '<td class="right num">' + (t.ba !== null ? fmtAvg(t.ba) : '-') + '</td>' +
+        '<td class="right num">' + (t.era !== null ? fmt(t.era, 2) : '-') + '</td>' +
+        '<td class="right num">' + ((t.rs !== null && t.ra !== null) ? (t.rs + '/' + t.ra) : '-') + '</td>' +
+        '<td class="right num">' + (t.hr !== null ? t.hr : '-') + '</td>' +
+        '<td class="right num">' + (t.sdpg !== null ? fmtSgn(t.sdpg, 3) : '-') + '</td>' +
+        '<td class="right num">' + (t.pexp !== null ? fmtAvg(t.pexp) : '-') + '</td>' +
+      '</tr>').join('') +
+      '</tbody></table></div>';
+  }
+
+  function renderScrims() {
+    document.getElementById('scrimTableWrap').innerHTML = standingsHtml(DATA.standings[curScrim] || [], scrimView);
+    document.querySelectorAll('#scrimViewToggle button').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-view') === scrimView);
+    });
+  }
+
+  document.getElementById('homeStandings11').innerHTML = standingsHtml(DATA.standings['11'] || [], window.innerWidth < 700 ? 'card' : 'table');
+  renderScrims();
+
+  // Home Top Starters
+  document.getElementById('homeTopStarters').innerHTML =
+    '<div class="tbl-wrap"><table><thead><tr><th>STARTER</th><th class="right">G</th><th class="right">W-L</th><th class="right">WIN%</th></tr></thead><tbody>' +
+    DATA.starters.filter((s) => s.g >= 6).sort((a, b) => b.wp - a.wp).slice(0, 6).map((s) =>
+      '<tr><td><b>' + esc(s.name) + '</b></td><td class="right num">' + s.g + '</td>' +
+      '<td class="right num">' + s.w + '-' + s.l + '</td><td class="right num">' + (s.wp * 100).toFixed(1) + '%</td></tr>'
+    ).join('') + '</tbody></table></div>';
+
+  // PLAYERS tab: Dossier with Tournament Breakdown, Starter Splits, Opponent Matchup Summary & Full Logs
+  let selectedPlayer = '胃と腹';
+
+  function renderPlayerGrid() {
+    const q = (document.getElementById('playerSearch').value || '').trim().toLowerCase();
+    const list = DATA.career_analytics.filter((c) => !q || c.name.toLowerCase().includes(q));
+    document.getElementById('playerGrid').innerHTML = list.map((c) =>
+      '<button type="button" class="p-card ' + (c.name === selectedPlayer ? 'selected' : '') + '" data-select-player="' + esc(c.name) + '">' +
+        '<div class="pc-name"><span>' + esc(c.name) + '</span><span class="badge ' + c.style + '">' + c.style + '</span></div>' +
+        '<div class="pc-meta num">' + c.g + 'G • HPI ' + (c.hpi !== null ? fmtSgn(c.hpi, 3) : '-') + '</div>' +
+      '</button>'
+    ).join('');
+  }
+
+  function renderDossier(name) {
+    selectedPlayer = name;
+    renderPlayerGrid();
+    const c = DATA.career_analytics.find((x) => x.name === name);
+    const logs = DATA.game_logs.filter((g) => g.p === name);
+    if (!c) { document.getElementById('playerDossier').innerHTML = ''; return; }
+
+    const wp = (c.w + c.l) > 0 ? (c.w / (c.w + c.l) * 100).toFixed(1) + '%' : '-';
+
+    // 1. Tournament breakdown
+    const tMap = {};
+    logs.forEach((g) => {
+      if (!tMap[g.t]) tMap[g.t] = { g: 0, w: 0, l: 0, d: 0, ab: 0, h: 0, hr: 0, ha: 0, hra: 0, er: 0 };
+      const s = tMap[g.t];
+      s.g++; if (g.res === 'W') s.w++; else if (g.res === 'L') s.l++; else s.d++;
+      s.ab += g.ab; s.h += g.h; s.hr += g.hr; s.ha += g.ha; s.hra += g.hra; s.er += g.er;
+    });
+    const tRows = Object.keys(tMap).map((k) => {
+      const s = tMap[k];
+      return '<tr><td><b>' + esc(k) + '</b></td><td class="right num">' + s.g + '</td><td class="right num">' + s.w + '-' + s.l + '-' + s.d + '</td>' +
+        '<td class="right num">' + (s.ab > 0 ? fmtAvg(s.h / s.ab) : '-') + '</td><td class="right num">' + s.hr + '</td>' +
+        '<td class="right num">' + s.ha + '</td><td class="right num">' + s.hra + '</td><td class="right num">' + s.er + '</td></tr>';
+    }).join('') || '<tr><td colspan="8" style="color:var(--muted);text-align:center;">NO LOGS (#11/#9/#7)</td></tr>';
+
+    // 2. Starter Pitcher Splits
+    const stMap = {};
+    logs.forEach((g) => {
+      const k = g.st || '-';
+      if (!stMap[k]) stMap[k] = { g: 0, w: 0, l: 0, er: 0 };
+      stMap[k].g++; if (g.res === 'W') stMap[k].w++; else if (g.res === 'L') stMap[k].l++;
+      stMap[k].er += g.er;
+    });
+    const stRows = Object.keys(stMap).sort((a, b) => stMap[b].g - stMap[a].g).map((k) => {
+      const s = stMap[k];
+      return '<tr><td><b>' + esc(k) + '</b></td><td class="right num">' + s.g + '</td><td class="right num">' + s.w + '-' + s.l + '</td><td class="right num">' + s.er + '</td></tr>';
+    }).join('') || '<tr><td colspan="4" style="color:var(--muted);text-align:center;">-</td></tr>';
+
+    // 3. Opponent Matchup Summary
+    const opMap = {};
+    logs.forEach((g) => {
+      if (!opMap[g.o]) opMap[g.o] = { g: 0, w: 0, l: 0, h: 0, ab: 0, hr: 0, ha: 0, hra: 0 };
+      const s = opMap[g.o];
+      s.g++; if (g.res === 'W') s.w++; else if (g.res === 'L') s.l++;
+      s.h += g.h; s.ab += g.ab; s.hr += g.hr; s.ha += g.ha; s.hra += g.hra;
+    });
+    const opRows = Object.keys(opMap).sort((a, b) => opMap[b].hra - opMap[a].hra || opMap[b].ha - opMap[a].ha).map((k) => {
+      const s = opMap[k];
+      return '<tr class="clickable" data-open-player="' + esc(k) + '"><td><b>' + esc(k) + '</b></td><td class="right num">' + s.w + '-' + s.l + '</td>' +
+        '<td class="right num">' + s.h + '/' + s.ab + '</td><td class="right num">' + s.hr + '</td>' +
+        '<td class="right num">' + s.ha + '</td><td class="right num">' + (s.hra > 0 ? '<span class="badge hr-hit">' + s.hra + '</span>' : '0') + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" style="color:var(--muted);text-align:center;">-</td></tr>';
+
+    // 4. Complete Match Logs
+    const logRows = logs.map((g) =>
+      '<tr><td>' + esc(g.t) + '</td><td class="num">' + esc(g.date || '-') + '</td>' +
+      '<td><span class="badge ' + g.res + '">' + g.res + '</span></td>' +
+      '<td><b>' + esc(g.o) + '</b></td><td>' + esc(g.st) + '</td>' +
+      '<td class="right num"><b>' + g.rs + '-' + g.ra + '</b></td>' +
+      '<td class="right num">' + g.h + '/' + g.ab + (g.hr > 0 ? ' <span class="badge hr-hit">' + g.hr + 'HR</span>' : '') + '</td>' +
+      '<td class="right num" style="' + (g.ha >= 8 ? 'color:var(--loss);font-weight:700;' : '') + '">' + g.ha + '</td>' +
+      '<td class="right num">' + (g.hra > 0 ? '<span class="badge hr-hit">' + g.hra + '</span>' : '0') + '</td>' +
+      '<td class="right num">' + g.er + '</td></tr>'
+    ).join('') || '<tr><td colspan="10" style="color:var(--muted);text-align:center;">NO INDIVIDUAL LOGS (#11/#9/#7)</td></tr>';
+
+    document.getElementById('playerDossier').innerHTML =
+      '<div class="dossier">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
+          '<div><span class="cond" style="font-size:28px;font-weight:800;">' + esc(c.name) + '</span>' +
+          ' <span class="badge ' + c.style + '" style="vertical-align:middle;">' + c.style + '</span></div>' +
+          '<div style="font-size:12px;color:var(--muted);">' + esc((c.tournaments || []).join(' / ')) + '</div>' +
+        '</div>' +
+        '<div class="d-stats">' +
+          '<div class="d-stat"><div class="k">HPI</div><div class="v num" style="color:var(--gold)">' + fmtSgn(c.hpi, 3) + '</div></div>' +
+          '<div class="d-stat"><div class="k">G</div><div class="v num">' + c.g + '</div></div>' +
+          '<div class="d-stat"><div class="k">W-L-D</div><div class="v num">' + c.w + '-' + c.l + '-' + c.d + '</div></div>' +
+          '<div class="d-stat"><div class="k">WIN%</div><div class="v num">' + wp + '</div></div>' +
+          '<div class="d-stat"><div class="k">BA</div><div class="v num">' + fmtAvg(c.ba) + '</div></div>' +
+          '<div class="d-stat"><div class="k">OBP</div><div class="v num">' + fmtAvg(c.obp) + '</div></div>' +
+          '<div class="d-stat"><div class="k">SLG</div><div class="v num">' + fmtAvg(c.slg) + '</div></div>' +
+          '<div class="d-stat"><div class="k">OPS</div><div class="v num">' + fmt(c.ops, 3) + '</div></div>' +
+          '<div class="d-stat"><div class="k">HR</div><div class="v num">' + c.hr + '</div></div>' +
+          '<div class="d-stat"><div class="k">RBI</div><div class="v num">' + c.rbi + '</div></div>' +
+          '<div class="d-stat"><div class="k">IP</div><div class="v num">' + c.ip + '</div></div>' +
+          '<div class="d-stat"><div class="k">ERA(3)</div><div class="v num">' + fmt(c.era, 2) + '</div></div>' +
+          '<div class="d-stat"><div class="k">WHIP</div><div class="v num">' + fmt(c.whip, 2) + '</div></div>' +
+          '<div class="d-stat"><div class="k">RANK BA</div><div class="v num">' + (c.rankAvg !== null ? fmtAvg(c.rankAvg) : '-') + '</div></div>' +
+          '<div class="d-stat"><div class="k">CLUTCH</div><div class="v num">' + (c.clutch !== null ? fmtSgn(c.clutch, 3) : '-') + '</div></div>' +
+          '<div class="d-stat"><div class="k">STYLE</div><div class="v" style="font-size:15px;padding-top:3px;">' + c.style + '</div></div>' +
+        '</div>' +
+
+        '<div class="grid-2">' +
+          '<div><div class="cond" style="font-size:16px;font-weight:800;margin:8px 0 6px;"><span style="color:var(--red);">/</span> TOURNAMENT BREAKDOWN</div>' +
+          '<div class="tbl-wrap"><table><thead><tr><th>T</th><th class="right">G</th><th class="right">W-L-D</th><th class="right">BA</th><th class="right">HR</th><th class="right">HA</th><th class="right">HRA</th><th class="right">ER</th></tr></thead><tbody>' + tRows + '</tbody></table></div></div>' +
+          '<div><div class="cond" style="font-size:16px;font-weight:800;margin:8px 0 6px;"><span style="color:var(--red);">/</span> STARTER SPLITS</div>' +
+          '<div class="tbl-wrap"><table><thead><tr><th>STARTER</th><th class="right">G</th><th class="right">W-L</th><th class="right">ER</th></tr></thead><tbody>' + stRows + '</tbody></table></div></div>' +
+        '</div>' +
+
+        '<div class="cond" style="font-size:16px;font-weight:800;margin:16px 0 6px;"><span style="color:var(--red);">/</span> OPPONENT MATCHUPS</div>' +
+        '<div class="tbl-wrap"><table><thead><tr><th>OPPONENT</th><th class="right">W-L</th><th class="right">H/AB</th><th class="right">HR</th><th class="right">HA</th><th class="right">HRA</th></tr></thead><tbody>' + opRows + '</tbody></table></div>' +
+
+        '<div class="cond" style="font-size:16px;font-weight:800;margin:16px 0 6px;"><span style="color:var(--red);">/</span> MATCH LOGS (' + logs.length + ')</div>' +
+        '<div class="tbl-wrap"><table><thead><tr><th>T</th><th>DATE</th><th>RES</th><th>OPP</th><th>ST</th><th class="right">SCORE</th><th class="right">H/AB</th><th class="right">HA</th><th class="right">HRA</th><th class="right">ER</th></tr></thead><tbody>' + logRows + '</tbody></table></div>' +
+      '</div>';
+  }
+  renderDossier(selectedPlayer);
+
+  // H2H Compare
+  const pNames = DATA.career_analytics.map((c) => c.name);
+  const optHtml = pNames.map((n) => '<option value="' + esc(n) + '">' + esc(n) + '</option>').join('');
+  document.getElementById('h2hA').innerHTML = optHtml;
+  document.getElementById('h2hB').innerHTML = optHtml;
+  document.getElementById('h2hA').value = '胃と腹';
+  document.getElementById('h2hB').value = 'パリピ';
+
+  function runH2H() {
+    const aName = document.getElementById('h2hA').value;
+    const bName = document.getElementById('h2hB').value;
+    const a = DATA.career_analytics.find((x) => x.name === aName);
+    const b = DATA.career_analytics.find((x) => x.name === bName);
+    if (!a || !b) return;
+    const hLogs = DATA.game_logs.filter((g) => g.p === aName && g.o === bName);
+    const hW = hLogs.filter((g) => g.res === 'W').length;
+    const hL = hLogs.filter((g) => g.res === 'L').length;
+    const row = (lbl, av, bv) => '<tr><td>' + lbl + '</td><td class="right num"><b>' + av + '</b></td><td class="right num"><b>' + bv + '</b></td></tr>';
+    document.getElementById('h2hResult').innerHTML =
+      '<div class="tbl-wrap" style="margin-top:8px;"><table><thead><tr><th>STAT</th><th class="right">' + esc(aName) + '</th><th class="right">' + esc(bName) + '</th></tr></thead><tbody>' +
+      row('HPI', fmtSgn(a.hpi, 3), fmtSgn(b.hpi, 3)) +
+      row('G', a.g, b.g) +
+      row('BA', fmtAvg(a.ba), fmtAvg(b.ba)) +
+      row('OPS', fmt(a.ops, 3), fmt(b.ops, 3)) +
+      row('HR', a.hr, b.hr) +
+      row('ERA(3)', fmt(a.era, 2), fmt(b.era, 2)) +
+      '</tbody></table></div>' +
+      '<div class="note">DIRECT LOGS: <b>' + hLogs.length + 'G</b> (' + esc(aName) + ' ' + hW + '-' + hL + ')</div>' +
+      (hLogs.length ? '<div class="tbl-wrap" style="margin-top:6px;"><table><thead><tr><th>T</th><th>DATE</th><th>RES</th><th>ST</th><th class="right">SCORE</th><th class="right">HA/HRA</th></tr></thead><tbody>' +
+        hLogs.map((g) => '<tr><td>' + esc(g.t) + '</td><td class="num">' + esc(g.date || '-') + '</td><td><span class="badge ' + g.res + '">' + g.res + '</span></td><td>' + esc(g.st) + '</td><td class="right num">' + g.rs + '-' + g.ra + '</td><td class="right num">' + g.ha + '/' + g.hra + '</td></tr>').join('') +
+        '</tbody></table></div>' : '');
+  }
+  runH2H();
+
+  // RESULTS (ALL 274 logs, sortable, TABLE/CARD, CSV)
+  let resView = (window.innerWidth < 700) ? 'card' : 'table';
+  let resSortKey = 'date';
+  let resSortDir = -1;
+  let lastFilteredLogs = DATA.game_logs;
+
+  function renderResults() {
+    const q = (document.getElementById('resSearch').value || '').trim().toLowerCase();
+    const trn = document.getElementById('resTourn').value;
+    const flt = document.getElementById('resFilter').value;
+    const rows = DATA.game_logs.filter((g) => {
+      if (trn !== 'ALL' && g.t !== trn) return false;
+      if (flt === 'W' && g.res !== 'W') return false;
+      if (flt === 'L' && g.res !== 'L') return false;
+      if (flt === 'D' && g.res !== 'D') return false;
+      if (flt === 'HR' && g.hr <= 0) return false;
+      if (flt === 'HRA' && g.hra <= 0) return false;
+      if (q && !(g.p.toLowerCase().includes(q) || g.o.toLowerCase().includes(q) || g.st.toLowerCase().includes(q))) return false;
+      return true;
+    }).sort((a, b) => {
+      const av = a[resSortKey] == null ? '' : a[resSortKey];
+      const bv = b[resSortKey] == null ? '' : b[resSortKey];
+      if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * resSortDir;
+      return String(av).localeCompare(String(bv)) * resSortDir;
+    });
+
+    lastFilteredLogs = rows;
+    document.getElementById('resCountHead').textContent = rows.length;
+    document.querySelectorAll('#resViewToggle button').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-view') === resView);
+    });
+
+    const wrap = document.getElementById('resultsContainer');
+    if (resView === 'card') {
+      wrap.innerHTML = '<div class="m-cards">' + rows.map((g) =>
+        '<div class="m-card" style="border-left-color:' + (g.res === 'W' ? 'var(--win)' : (g.res === 'L' ? 'var(--loss)' : 'var(--draw)')) + '">' +
+          '<div class="m-card-top"><span><button type="button" data-open-player="' + esc(g.p) + '" style="background:none;border:0;color:#fff;font-weight:700;cursor:pointer;text-decoration:underline;">' + esc(g.p) + '</button> vs <b>' + esc(g.o) + '</b></span><span class="badge ' + g.res + '">' + g.res + ' ' + g.rs + '-' + g.ra + '</span></div>' +
+          '<div style="font-size:11px;color:var(--muted);margin-bottom:6px;">' + esc(g.t) + ' • ' + esc(g.date || '-') + ' • ST:' + esc(g.st) + '</div>' +
+          '<div class="m-card-grid"><div>H/AB<b class="num">' + g.h + '/' + g.ab + '</b></div><div>HR/HRA<b class="num">' + g.hr + '/' + g.hra + '</b></div><div>HA/ER<b class="num">' + g.ha + '/' + g.er + '</b></div></div>' +
+        '</div>'
+      ).join('') + '</div>';
+    } else {
+      wrap.innerHTML = '<div class="tbl-wrap"><table><thead><tr id="resHead">' +
+        '<th class="sortable" data-r-sort="t">T</th>' +
+        '<th class="sortable" data-r-sort="date">DATE</th>' +
+        '<th>PLAYER</th><th>RES</th><th>OPP</th><th>ST</th>' +
+        '<th class="right sortable" data-r-sort="rs">SCORE</th>' +
+        '<th class="right sortable" data-r-sort="h">H/AB</th>' +
+        '<th class="right sortable" data-r-sort="hr">HR</th>' +
+        '<th class="right sortable" data-r-sort="ha">HA</th>' +
+        '<th class="right sortable" data-r-sort="hra">HRA</th>' +
+        '<th class="right sortable" data-r-sort="er">ER</th>' +
+        '</tr></thead><tbody>' +
+        rows.map((g) => '<tr>' +
+          '<td>' + esc(g.t) + '</td><td class="num">' + esc(g.date || '-') + '</td>' +
+          '<td><button type="button" data-open-player="' + esc(g.p) + '" style="background:none;border:0;color:#fff;font-weight:700;cursor:pointer;text-decoration:underline;">' + esc(g.p) + '</button></td>' +
+          '<td><span class="badge ' + g.res + '">' + g.res + '</span></td>' +
+          '<td>' + esc(g.o) + '</td><td>' + esc(g.st) + '</td>' +
+          '<td class="right num"><b>' + g.rs + '-' + g.ra + '</b></td>' +
+          '<td class="right num">' + g.h + '/' + g.ab + '</td>' +
+          '<td class="right num">' + (g.hr > 0 ? '<span class="badge hr-hit">' + g.hr + '</span>' : '-') + '</td>' +
+          '<td class="right num" style="' + (g.ha >= 8 ? 'color:var(--loss);font-weight:700;' : '') + '">' + g.ha + '</td>' +
+          '<td class="right num">' + (g.hra > 0 ? '<span class="badge hr-hit">' + g.hra + '</span>' : '-') + '</td>' +
+          '<td class="right num">' + g.er + '</td></tr>'
+        ).join('') + '</tbody></table></div>';
+    }
+  }
+  renderResults();
+
+  // ANALYTICS
+  let anaStyle = 'ALL';
+  let anaSortKey = 'hpi';
+  let anaSortDir = -1;
+
+  function renderAnalytics() {
+    const q = (document.getElementById('anaSearch').value || '').trim().toLowerCase();
+    const minG = Number(document.getElementById('anaMinG').value || 1);
+    const rows = DATA.career_analytics.filter((c) =>
+      c.g >= minG && (anaStyle === 'ALL' || c.style === anaStyle) && (!q || c.name.toLowerCase().includes(q))
+    ).sort((a, b) => {
+      const av = a[anaSortKey] == null ? -9999 : a[anaSortKey];
+      const bv = b[anaSortKey] == null ? -9999 : b[anaSortKey];
+      return (av - bv) * anaSortDir;
+    });
+    document.getElementById('analyticsBody').innerHTML = rows.map((c, i) =>
+      '<tr class="clickable" data-open-player="' + esc(c.name) + '">' +
+        '<td class="num">' + (i + 1) + '</td><td><b>' + esc(c.name) + '</b></td>' +
+        '<td><span class="badge ' + c.style + '">' + c.style + '</span></td>' +
+        '<td class="right num">' + c.g + '</td><td class="right num">' + c.ab + '</td><td class="right num">' + c.hr + '</td>' +
+        '<td class="right num">' + fmtAvg(c.ba) + '</td><td class="right num">' + fmt(c.ops, 3) + '</td>' +
+        '<td class="right num">' + c.ip + '</td><td class="right num">' + fmt(c.era, 2) + '</td>' +
+        '<td class="right num" style="color:' + (c.hpi >= 0 ? 'var(--gold)' : 'var(--muted)') + ';font-weight:700;">' + fmtSgn(c.hpi, 3) + '</td>' +
+        '<td class="right num">' + (c.clutch !== null ? fmtSgn(c.clutch, 3) : '-') + '</td>' +
+        '<td style="font-size:11px;color:var(--muted);">' + esc((c.tournaments || []).join(' ')) + '</td>' +
+      '</tr>'
+    ).join('');
+    document.querySelectorAll('#analyticsHead th.sortable').forEach((th) => {
+      th.classList.toggle('sorted', th.getAttribute('data-sort') === anaSortKey);
+    });
+  }
+  renderAnalytics();
+
+  // STARTERS
+  let stSortKey = 'g';
+  let stSortDir = -1;
+
+  function renderStarters() {
+    const rows = DATA.starters.slice().sort((a, b) => (a[stSortKey] - b[stSortKey]) * stSortDir);
+    document.getElementById('startersBody').innerHTML = rows.map((s, i) => {
+      const tier = getTier(s);
+      return '<tr><td class="num">' + (i + 1) + '</td><td><span class="badge tier-' + tier + '">' + tier + '</span></td>' +
+        '<td><b>' + esc(s.name) + '</b></td><td class="right num">' + s.g + '</td>' +
+        '<td class="right num">' + s.w + '</td><td class="right num">' + s.l + '</td><td class="right num">' + s.d + '</td>' +
+        '<td class="right num">' + (s.wp * 100).toFixed(1) + '%</td>' +
+        '<td><span class="bar-bg"><span class="bar-fill ' + (s.wp >= 0.6 ? 'gold' : '') + '" style="width:' + Math.round(s.wp * 100) + '%"></span></span></td></tr>';
+    }).join('');
+    document.querySelectorAll('#starterHead th.sortable').forEach((th) => {
+      th.classList.toggle('sorted', th.getAttribute('data-st-sort') === stSortKey);
+    });
+  }
+  renderStarters();
+
+  // MEMBERS
+  let mSortKey = 'avg';
+  let mSortDir = -1;
+
+  function renderMembers() {
+    const q = (document.getElementById('memberSearch').value || '').trim().toLowerCase();
+    const g = document.getElementById('memberGroup').value;
+    const rows = DATA.members.filter((m) =>
+      (g === 'ALL' || m.group === g) && (!q || m.name.toLowerCase().includes(q) || String(m.number).toLowerCase().includes(q))
+    ).sort((a, b) => {
+      if (mSortKey === 'number') {
+        const an = parseInt(a.number, 10); const bn = parseInt(b.number, 10);
+        return ((Number.isNaN(an) ? 9999 : an) - (Number.isNaN(bn) ? 9999 : bn)) * mSortDir;
+      }
+      const av = a[mSortKey] == null ? ((mSortKey === 'junsei' || mSortKey === 'world') ? 9999999 : -9999) : a[mSortKey];
+      const bv = b[mSortKey] == null ? ((mSortKey === 'junsei' || mSortKey === 'world') ? 9999999 : -9999) : b[mSortKey];
+      return (av - bv) * mSortDir;
+    });
+    document.getElementById('membersBody').innerHTML = rows.map((m) =>
+      '<tr class="clickable" data-open-player="' + esc(m.key) + '">' +
+        '<td><span class="badge">' + esc(m.group) + '</span></td>' +
+        '<td class="num">' + esc(m.number) + '</td><td><b>' + esc(m.name) + '</b></td>' +
+        '<td>' + esc(m.rankTitle || '-') + '</td>' +
+        '<td class="right num">' + fmtAvg(m.avg) + '</td>' +
+        '<td class="right num">' + m.streak + '</td><td class="right num">' + m.ribbon + '</td>' +
+        '<td class="right num">' + (m.junsei !== null ? m.junsei.toLocaleString() : '-') + '</td>' +
+        '<td class="right num">' + (m.world !== null ? m.world.toLocaleString() : '-') + '</td></tr>'
+    ).join('');
+    document.querySelectorAll('#memberHead th.sortable').forEach((th) => {
+      th.classList.toggle('sorted', th.getAttribute('data-m-sort') === mSortKey);
+    });
+  }
+  renderMembers();
+
+  // Delegated Events (ZERO inline handlers)
+  document.body.addEventListener('click', (e) => {
+    const tabBtn = e.target.closest('button[data-tab]');
+    if (tabBtn) { switchTab(tabBtn.getAttribute('data-tab')); return; }
+
+    const jumpBtn = e.target.closest('button[data-jump]');
+    if (jumpBtn) { switchTab(jumpBtn.getAttribute('data-jump')); return; }
+
+    const openP = e.target.closest('[data-open-player]');
+    if (openP) {
+      const nm = openP.getAttribute('data-open-player');
+      if (DATA.career_analytics.some((x) => x.name === nm)) {
+        switchTab('players');
+        renderDossier(nm);
+      }
+      return;
+    }
+
+    const selP = e.target.closest('button[data-select-player]');
+    if (selP) { renderDossier(selP.getAttribute('data-select-player')); return; }
+
+    const stChip = e.target.closest('#styleFilter button[data-style]');
+    if (stChip) {
+      anaStyle = stChip.getAttribute('data-style');
+      document.querySelectorAll('#styleFilter button').forEach((b) => b.classList.toggle('active', b === stChip));
+      renderAnalytics(); return;
+    }
+
+    const scChip = e.target.closest('#scrimFilter button[data-scrim]');
+    if (scChip) {
+      curScrim = scChip.getAttribute('data-scrim');
+      document.querySelectorAll('#scrimFilter button').forEach((b) => b.classList.toggle('active', b === scChip));
+      renderScrims(); return;
+    }
+
+    const scView = e.target.closest('#scrimViewToggle button[data-view]');
+    if (scView) { scrimView = scView.getAttribute('data-view'); renderScrims(); return; }
+
+    const rView = e.target.closest('#resViewToggle button[data-view]');
+    if (rView) { resView = rView.getAttribute('data-view'); renderResults(); return; }
+
+    const aTh = e.target.closest('#analyticsHead th.sortable');
+    if (aTh) {
+      const k = aTh.getAttribute('data-sort');
+      if (anaSortKey === k) anaSortDir *= -1; else { anaSortKey = k; anaSortDir = (k === 'era') ? 1 : -1; }
+      renderAnalytics(); return;
+    }
+
+    const stTh = e.target.closest('#starterHead th.sortable');
+    if (stTh) {
+      const k = stTh.getAttribute('data-st-sort');
+      if (stSortKey === k) stSortDir *= -1; else { stSortKey = k; stSortDir = -1; }
+      renderStarters(); return;
+    }
+
+    const mTh = e.target.closest('#memberHead th.sortable');
+    if (mTh) {
+      const k = mTh.getAttribute('data-m-sort');
+      if (mSortKey === k) mSortDir *= -1; else { mSortKey = k; mSortDir = (k === 'number' || k === 'junsei' || k === 'world') ? 1 : -1; }
+      renderMembers(); return;
+    }
+
+    const rTh = e.target.closest('#resHead th.sortable');
+    if (rTh) {
+      const k = rTh.getAttribute('data-r-sort');
+      if (resSortKey === k) resSortDir *= -1; else { resSortKey = k; resSortDir = -1; }
+      renderResults(); return;
+    }
+
+    if (e.target.id === 'mobileDrawer' || e.target.id === 'menuCloseBtn') {
+      const drawer = document.getElementById('mobileDrawer');
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+  });
+
+  document.getElementById('menuOpenBtn').addEventListener('click', () => {
+    const drawer = document.getElementById('mobileDrawer');
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+  });
+
+  document.getElementById('playerSearch').addEventListener('input', renderPlayerGrid);
+  document.getElementById('h2hRunBtn').addEventListener('click', runH2H);
+  document.getElementById('resSearch').addEventListener('input', renderResults);
+  document.getElementById('resTourn').addEventListener('change', renderResults);
+  document.getElementById('resFilter').addEventListener('change', renderResults);
+  document.getElementById('anaSearch').addEventListener('input', renderAnalytics);
+  document.getElementById('anaMinG').addEventListener('change', renderAnalytics);
+  document.getElementById('memberSearch').addEventListener('input', renderMembers);
+  document.getElementById('memberGroup').addEventListener('change', renderMembers);
+
+  document.getElementById('copyShareBtn').addEventListener('click', () => {
+    const top3 = hpiMin6.slice(0, 3);
+    const txt = [
+      'HIRYU SOUTEN | 飛龍蒼天',
+      'MEMBERS: 69 / CAREER: 58 / LOGS: 274 / PENNANTS: 6',
+      'TOP 3 HPI (MIN 6G):',
+      ...top3.map((p, i) => '#' + (i + 1) + ' ' + p.name + ' ' + fmtSgn(p.hpi, 3) + ' (OPS ' + fmt(p.ops, 3) + ' / ERA ' + fmt(p.era, 2) + ')')
+    ].join('\n');
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('COPIED')).catch(() => showToast('COPY FAILED'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        showToast('COPIED');
+      }
+    } catch (_) { showToast('COPY FAILED'); }
+  });
+
+  document.getElementById('exportCsvBtn').addEventListener('click', () => {
+    const header = ['tournament','date','player','result','opponent','starter','rs','ra','ab','h','hr','ha','hra','er'];
+    const csv = [header.join(',')].concat(lastFilteredLogs.map((g) =>
+      [g.t, g.date, g.p, g.res, g.o, g.st, g.rs, g.ra, g.ab, g.h, g.hr, g.ha, g.hra, g.er]
+        .map((v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')
+    )).join('\n');
+    try {
+      const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'hiryu_match_logs.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV EXPORTED');
+    } catch (_) { showToast('EXPORT FAILED'); }
+  });
+})();
+</script>
+</body>
+</html>
